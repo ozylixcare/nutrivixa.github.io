@@ -10,18 +10,18 @@ const itemCls = ({ isActive }) =>
   cx('relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-semibold transition', isActive ? 'text-berry-700' : 'text-plum-800/80')
 
 function Dot({ active }) {
-  return <span className={cx('absolute -top-0.5 h-1 w-6 rounded-full bg-berry-600 transition', active ? 'opacity-100' : 'opacity-0')} aria-hidden />
+  return <span className={cx('absolute top-0 h-[3px] w-8 rounded-b-full bg-berry-600 transition', active ? 'opacity-100' : 'opacity-0')} aria-hidden />
 }
 
-/** Glass bottom navigation for phones and tablets: Home, Shop, Cart, Account, Menu. */
+/** Docked app tab bar for phones and tablets: Home, Shop, Cart, Account, Menu. */
 export function BottomNav() {
   const { count } = useCart()
   const { user } = useAuth()
   const [menu, setMenu] = useState(false)
   return (
     <>
-      <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(8px,env(safe-area-inset-bottom))] lg:hidden">
-        <div className="glass mx-auto flex h-[calc(var(--bottom-nav-h)-8px)] max-w-md items-stretch rounded-[26px] px-1.5">
+      <nav aria-label="Mobile" className="glass fixed inset-x-0 bottom-0 z-40 rounded-none border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <div className="mx-auto flex h-[var(--bottom-nav-h)] max-w-md items-stretch px-2">
           <NavLink to="/" end className={itemCls}>
             {({ isActive }) => (<><Dot active={isActive} /><Home className="size-[22px]" aria-hidden />Home</>)}
           </NavLink>

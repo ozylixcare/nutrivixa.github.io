@@ -17,6 +17,7 @@ function ScrollToTop() {
 
 /** Public storefront shell. */
 export function Layout() {
+  const { pathname } = useLocation()
   return (
     <>
       <a href="#main" className="sr-only z-[100] rounded-full bg-plum-800 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
@@ -25,9 +26,11 @@ export function Layout() {
       <ScrollToTop />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<PageLoader />}>
-          <Outlet />
-        </Suspense>
+        <div key={pathname} className="page-enter">
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
+        </div>
       </main>
       <Footer />
       <BottomNav />

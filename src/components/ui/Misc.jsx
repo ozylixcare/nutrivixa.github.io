@@ -147,7 +147,7 @@ export function Tabs({ tabs, className }) {
 
 export function Breadcrumbs({ items }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm">
+    <nav aria-label="Breadcrumb" className="hidden text-sm lg:block">
       <ol className="flex flex-wrap items-center gap-1 text-ink-soft">
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-1">
@@ -168,11 +168,11 @@ export function Breadcrumbs({ items }) {
 export function SectionHeading({ eyebrow, title, intro, action, align = 'left', as: H = 'h2' }) {
   const ref = useReveal()
   return (
-    <div ref={ref} className={cx('reveal mb-6 flex flex-col gap-3 sm:mb-10 sm:gap-4', align === 'center' ? 'items-center text-center' : 'sm:flex-row sm:items-end sm:justify-between')}>
+    <div ref={ref} className={cx('reveal mb-4 flex flex-col gap-3 sm:mb-10 sm:gap-4', align === 'center' ? 'items-center text-center' : 'sm:flex-row sm:items-end sm:justify-between')}>
       <div className={align === 'center' ? 'max-w-2xl' : 'max-w-2xl'}>
-        {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-        <H className="text-[1.7rem] leading-tight sm:text-4xl">{title}</H>
-        {intro && <p className="mt-2 text-sm text-ink-soft sm:mt-3 sm:text-base">{intro}</p>}
+        {eyebrow && <p className="eyebrow mb-2 hidden sm:block">{eyebrow}</p>}
+        <H className="text-[1.4rem] leading-tight sm:text-4xl">{title}</H>
+        {intro && <p className="mt-2 hidden text-sm text-ink-soft sm:mt-3 sm:block sm:text-base">{intro}</p>}
       </div>
       {action}
     </div>
@@ -212,11 +212,11 @@ export function PageHeader({ eyebrow, title, intro, children }) {
     <header className="relative overflow-hidden">
       <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-berry-300/15 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -left-16 top-10 size-56 rounded-full bg-leaf-300/20 blur-3xl" aria-hidden />
-      <div className="container-x relative py-10 sm:py-14">
+      <div className="container-x relative py-4 sm:py-10 lg:py-14">
         {children}
-        {eyebrow && <p className="eyebrow mt-4">{eyebrow}</p>}
-        <h1 className="mt-2 text-4xl sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-3 max-w-2xl text-lg text-ink-soft">{intro}</p>}
+        {eyebrow && <p className="eyebrow mt-4 hidden sm:block">{eyebrow}</p>}
+        <h1 className="text-[1.6rem] leading-tight sm:mt-2 sm:text-4xl lg:text-5xl">{title}</h1>
+        {intro && <p className="mt-2 max-w-2xl text-sm text-ink-soft sm:mt-3 sm:text-lg">{intro}</p>}
       </div>
     </header>
   )

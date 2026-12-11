@@ -20,3 +20,10 @@ createRoot(document.getElementById('root')).render(
 
 // Remove the inline boot loader once React has painted.
 requestAnimationFrame(() => document.getElementById('boot-loader')?.remove())
+
+// Keep the browser's "install app" prompt so the menu can offer it later.
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault()
+  window.__nvInstallPrompt = e
+  window.dispatchEvent(new Event('nv-installable'))
+})

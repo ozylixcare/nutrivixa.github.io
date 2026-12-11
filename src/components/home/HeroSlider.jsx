@@ -55,7 +55,7 @@ export function HeroSlider({ banners, loading }) {
               className="relative w-full shrink-0"
             >
               <ImageSlot image={b.image} ratio="banner" rounded="rounded-none" priority={i === 0} label="Banner image — add in admin" />
-              <div className="p-5 sm:absolute sm:inset-0 sm:flex sm:items-center sm:p-8 lg:p-16">
+              <div className="px-5 pb-5 pt-4 sm:absolute sm:inset-0 sm:flex sm:items-center sm:p-8 lg:p-16">
                 <div className="sm:max-w-md sm:border sm:border-plum-800/10 sm:bg-white sm:rounded-3xl sm:p-6 sm:shadow-[var(--shadow-glass)] lg:max-w-lg lg:p-8">
                   {b.eyebrow && <p className="eyebrow">{b.eyebrow}</p>}
                   {i === 0 ? (
@@ -63,7 +63,7 @@ export function HeroSlider({ banners, loading }) {
                   ) : (
                     <h2 className="mt-2 text-2xl leading-tight sm:text-3xl lg:text-5xl">{b.title}</h2>
                   )}
-                  {b.subtitle && <p className="mt-2 text-ink-soft lg:mt-3 lg:text-lg">{b.subtitle}</p>}
+                  {b.subtitle && <p className="mt-2 hidden text-ink-soft sm:block lg:mt-3 lg:text-lg">{b.subtitle}</p>}
                   {b.cta && (
                     <Button to={b.cta.to} className="mt-4 lg:mt-5" tabIndex={i === index ? 0 : -1}>
                       {b.cta.label}

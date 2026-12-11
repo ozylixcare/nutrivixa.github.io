@@ -10,8 +10,18 @@ export function Footer() {
   const { settings } = useSettings()
   const social = Object.entries(settings.social || {}).filter(([, url]) => url)
   return (
-    <footer className="mt-16 pb-[calc(var(--bottom-nav-h)+24px)] lg:pb-0">
-      <div className="container-x">
+    <footer className="mt-10 pb-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+16px)] lg:mt-16 lg:pb-0">
+      {/* Phones and tablets: a short app-style footer. The full menu lives under Menu in the tab bar. */}
+      <div className="container-x lg:hidden">
+        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-4 gap-y-2 border-t border-line pt-6 text-xs font-semibold text-plum-700">
+          {[['/about', 'About'], ['/faq', 'FAQ'], ['/contact', 'Contact'], ['/shipping-returns', 'Shipping & returns'], ['/privacy-policy', 'Privacy'], ['/terms', 'Terms']].map(([to, label]) => (
+            <Link key={to} to={to} className="hover:text-berry-700">{label}</Link>
+          ))}
+        </nav>
+        <p className="mt-4 text-center text-[11px] leading-relaxed text-ink-soft">Our products are dietary supplements and are not intended to diagnose, treat, cure or prevent any disease.</p>
+        <p className="mt-2 text-center text-[11px] text-ink-soft">© {new Date().getFullYear()} {BRAND.name}</p>
+      </div>
+      <div className="container-x hidden lg:block">
         <div className="flat grid gap-10 rounded-[2rem] px-6 py-10 sm:px-10 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Logo className="h-14 sm:h-16" />

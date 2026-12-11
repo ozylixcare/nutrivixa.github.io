@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
-import { Search, User, Heart, ShoppingBag } from 'lucide-react'
+import { Search, User, Heart, ShoppingBag, ChevronLeft } from 'lucide-react'
 import { Logo, Modal, Button } from '@/components/ui'
 import { useCart } from '@/context/CartContext'
 import { useWishlist } from '@/context/WishlistContext'
@@ -51,7 +51,26 @@ export function SearchDialog({ open, onClose }) {
   )
 }
 
-/** Clean, minimal sticky header. On mobile the bottom bar carries main navigation. */
+/** Current page name from the document title ("Shop all products | Nutrivixa" -> "Shop all products"). */
+function usePageTitle() {
+  const { pathname } = useLocation()
+  const read = () => (document.title.includes(' | ') ? document.title.split(' | ')[0] : '')
+  const [title, setTitle] = useState(read)
+  useEffect(() => {
+    setTitle(read())
+    const head = document.head
+    const obs = new MutationObserver(() => setTitle(read()))
+    obs.observe(head, { subtree: true, childList: true, characterData: true })
+    return () => obs.disconnect()
+  }, [pathname])
+  return title
+}
+
+/**
+ * Sticky header. On phones and tablets it works like an app bar: the home
+ * screen shows the logo and a search field, other screens show a back button
+ * and the page name. Desktop keeps the full navigation.
+ */
 export function Header() {
   const { count } = useCart()
   const wishlist = useWishlist()
@@ -60,6 +79,10 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname, search } = useLocation()
+  const navigate = useNavigate()
+  const title = usePageTitle()
+  const isHome = pathname === '/'
+  const goBack = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'))
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8)
@@ -71,10 +94,40 @@ export function Header() {
   return (
     <>
       {settings.announcement && (
-        <div className="bg-plum-800 px-4 py-2 text-center text-xs font-medium text-plum-50 sm:text-sm">{settings.announcement}</div>
+        <div className={cx('bg-plum-800 px-4 py-1.5 text-center text-[11px] font-medium text-plum-50 sm:text-sm lg:block lg:py-2', !isHome && 'hidden')}>{settings.announcement}</div>
       )}
-      <header className={cx('sticky top-0 z-50 transition-all duration-300', scrolled ? 'glass border-x-0 border-t-0' : 'bg-surface')}>
-        <div className="container-x flex h-[var(--header-h)] items-center gap-4">
+      <header className={cx('sticky top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300', scrolled ? 'glass border-x-0 border-t-0' : 'bg-surface')}>
+        {/* App bar: phones and tablets */}
+        <div className="container-x flex h-[var(--header-h)] items-center gap-2 lg:hidden">
+          {isHome ? (
+            <Logo className="h-9" />
+          ) : (
+            <>
+              <button type="button" onClick={goBack} aria-label="Go back" className="neo-sm -ml-1 grid size-10 shrink-0 place-items-center rounded-full text-plum-800">
+                <ChevronLeft className="size-5" />
+              </button>
+              <p className="min-w-0 flex-1 truncate font-display text-lg font-semibold text-plum-900" aria-hidden>{title}</p>
+            </>
+          )}
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            {!isHome && (
+              <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search products" className="neo-sm grid size-10 place-items-center rounded-full text-plum-700">
+                <Search className="size-[18px]" />
+              </button>
+            )}
+            {isHome && <HeaderIcon to="/wishlist" label="Wishlist" count={wishlist.count}><Heart className="size-[18px]" /></HeaderIcon>}
+            <HeaderIcon to="/cart" label="Cart" count={count}><ShoppingBag className="size-[18px]" /></HeaderIcon>
+          </div>
+        </div>
+        {isHome && (
+          <div className="container-x pb-3 lg:hidden">
+            <button type="button" onClick={() => setSearchOpen(true)} className="neo-in flex h-11 w-full items-center gap-3 rounded-full px-4 text-left text-sm text-ink-soft">
+              <Search className="size-[18px] text-plum-600" aria-hidden /> Search products and ingredients
+            </button>
+          </div>
+        )}
+        {/* Desktop */}
+        <div className="container-x hidden h-[var(--header-h)] items-center gap-4 lg:flex">
           <Logo className="h-10 sm:h-11" />
           <nav aria-label="Main" className="ml-6 hidden flex-1 lg:block">
             <ul className="flex items-center gap-1">

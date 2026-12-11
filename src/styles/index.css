@@ -93,6 +93,18 @@
   .float-bottom { bottom: 24px; }
 }
 
+/* App feel on touch screens: no grey tap flash, no text selection on controls */
+html { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 1023px) {
+  button, nav a, [role='tab'] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}
+/* Screen change: a short fade and lift, like switching screens in an app */
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+/* Pressed state for tappable cards */
+.tap { transition: transform 0.15s ease; }
+.tap:active { transform: scale(0.97); }
+
 /* Respect reduced-motion: no movement, no smooth scroll */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

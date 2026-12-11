@@ -23,20 +23,17 @@ export function ShopByConcern({ concerns, content = {} }) {
   return (
     <section className="section container-x" aria-labelledby="concern-h">
       <SectionHeading eyebrow="Shop by concern" title={<span id="concern-h">{content.concernsTitle || 'What would you like support with?'}</span>} intro={content.concernsIntro} />
-      <div className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+      <div className="no-scrollbar -mx-4 flex snap-x gap-1 overflow-x-auto px-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-6">
         {concerns.map((c, i) => {
           const Icon = concernIcon(c.icon)
           return (
-            <Reveal key={c.id} delay={i * 60}>
-              <Link to={`/shop?concern=${c.slug}`} className="group flat flex h-full items-center gap-4 rounded-2xl p-3 text-left transition sm:flex-col sm:gap-0 sm:rounded-3xl sm:p-5 sm:text-center hover:-translate-y-1 hover:shadow-[var(--shadow-flat)]">
-                <span className="neo-in grid size-12 shrink-0 place-items-center rounded-full text-berry-600 transition group-hover:text-leaf-600 sm:size-16">
-                  <Icon className="size-6 sm:size-7" aria-hidden />
+            <Reveal key={c.id} delay={i * 60} className="w-[84px] shrink-0 snap-start sm:w-auto">
+              <Link to={`/shop?concern=${c.slug}`} className="tap group flex h-full flex-col items-center p-1 text-center sm:rounded-3xl sm:border sm:border-plum-800/10 sm:bg-white sm:p-5 sm:transition sm:hover:-translate-y-1">
+                <span className="neo-in grid size-16 shrink-0 place-items-center rounded-full text-berry-600 transition group-hover:text-leaf-600">
+                  <Icon className="size-7" aria-hidden />
                 </span>
-                <span className="min-w-0 flex-1 sm:flex-none">
-                  <span className="block font-display text-lg font-semibold text-plum-800 sm:mt-4">{c.name}</span>
-                  <span className="mt-0.5 block text-xs text-ink-soft sm:mt-1">{c.short}</span>
-                </span>
-                <ArrowRight className="size-4 shrink-0 text-plum-400 sm:hidden" aria-hidden />
+                <span className="mt-2 block text-[11px] font-semibold leading-tight text-plum-800 sm:mt-4 sm:font-display sm:text-lg">{c.name}</span>
+                <span className="mt-1 hidden text-xs text-ink-soft sm:block">{c.short}</span>
               </Link>
             </Reveal>
           )
