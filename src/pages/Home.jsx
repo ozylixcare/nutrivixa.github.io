@@ -34,10 +34,10 @@ export default function Home() {
     <>
       <Seo description="Nutrivixa creates thoughtfully formulated supplements for women's hormonal health, the menstrual cycle, PCOS wellness and everyday wellbeing." jsonLd={orgLd} />
       <HeroSlider banners={d.banners} loading={loading} />
+      <Benefits />
       {d.concerns.length > 0 && <ShopByConcern concerns={d.concerns} />}
       <ProductSpotlight product={spotlight} />
       <ProductPortfolio products={d.products} loading={loading} />
-      <Benefits />
       <HowItWorks />
       <KeyIngredients />
       <WhyNutrivixa />

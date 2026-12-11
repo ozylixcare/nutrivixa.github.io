@@ -6,6 +6,7 @@ The official website for **Nutrivixa Healthcare**, a women's health brand (PCOS 
 **Phase 2 (later):** API, database, real authentication, payments, security hardening and Render deployment, in the private `nutrivixa.backend` repository.
 
 - React 19 + Vite + Tailwind CSS 4, built as a static site
+- Bodoni Moda (display, echoing the logo wordmark) with Hanken Grotesk (text); smooth scrolling (Lenis), scroll-linked motion and pointer 3D tilt, all switched off for reduced motion
 - Mobile-first, neomorphic design with glass bottom bar, panels and pop-ups
 - Colours taken from the official logo (see `src/styles/theme.css`)
 - One service layer for all data, so the mock API can be swapped for the real one without touching pages

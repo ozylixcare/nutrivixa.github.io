@@ -103,10 +103,11 @@ export default function Shop() {
 
       <div className="container-x">
         {/* Category pills */}
-        <div className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-          <button type="button" onClick={() => set({ category: '' })} className={cx('shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition', !params.get('category') ? 'neo-in text-berry-700' : 'neo-sm text-plum-800')}>All</button>
+        <div className="no-scrollbar sticky top-[var(--header-h)] z-30 -mx-4 mb-6 flex gap-2 overflow-x-auto bg-surface/90 px-4 py-2.5 backdrop-blur-lg sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:backdrop-blur-none">
+          <button type="button" onClick={() => setFiltersOpen(true)} className="flex shrink-0 items-center gap-1.5 rounded-full bg-aubergine px-4 py-2 text-sm font-semibold text-white lg:hidden"><SlidersHorizontal className="size-4" aria-hidden /> Filters{activeChips.length ? ` (${activeChips.length})` : ''}</button>
+          <button type="button" onClick={() => set({ category: '' })} className={cx('shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition', !params.get('category') ? 'bg-mist text-aubergine ring-1 ring-plum-300' : 'bg-white text-ink-soft ring-1 ring-line')}>All</button>
           {categories.map((c) => (
-            <button key={c.id} type="button" onClick={() => set({ category: params.get('category') === c.slug ? '' : c.slug })} aria-pressed={params.get('category') === c.slug} className={cx('shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition', params.get('category') === c.slug ? 'neo-in text-berry-700' : 'neo-sm text-plum-800')}>
+            <button key={c.id} type="button" onClick={() => set({ category: params.get('category') === c.slug ? '' : c.slug })} aria-pressed={params.get('category') === c.slug} className={cx('shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition', params.get('category') === c.slug ? 'bg-mist text-aubergine ring-1 ring-plum-300' : 'bg-white text-ink-soft ring-1 ring-line')}>
               {c.name}
             </button>
           ))}
@@ -128,10 +129,7 @@ export default function Shop() {
                 <input id="shop-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or ingredient" className="neo-in h-12 w-full rounded-full pl-11 pr-4 outline-none focus:ring-2 focus:ring-berry-400" />
               </form>
               <div className="flex gap-3">
-                <Button variant="secondary" className="lg:hidden" onClick={() => setFiltersOpen(true)}>
-                  <SlidersHorizontal className="size-4" /> Filters{activeChips.length ? ` (${activeChips.length})` : ''}
-                </Button>
-                <Select aria-label="Sort products" value={params.get('sort') || 'featured'} onChange={(e) => set({ sort: e.target.value === 'featured' ? '' : e.target.value })} options={SORTS} className="min-w-48 flex-1" />
+                <Select aria-label="Sort products" value={params.get('sort') || 'featured'} onChange={(e) => set({ sort: e.target.value === 'featured' ? '' : e.target.value })} options={SORTS} className="hidden min-w-48 flex-1 sm:block" />
               </div>
             </div>
 
@@ -158,8 +156,9 @@ export default function Shop() {
         </div>
       </div>
 
-      <Drawer open={filtersOpen} onClose={() => setFiltersOpen(false)} title="Filters" side="left"
+      <Drawer open={filtersOpen} onClose={() => setFiltersOpen(false)} title="Filters & sort" side="bottom"
         footer={<div className="flex gap-3"><Button variant="secondary" className="flex-1" onClick={clearAll}>Clear</Button><Button className="flex-1" onClick={() => setFiltersOpen(false)}>Show {data?.total ?? ''} results</Button></div>}>
+        <Select label="Sort by" className="mb-6" value={params.get('sort') || 'featured'} onChange={(e) => set({ sort: e.target.value === 'featured' ? '' : e.target.value })} options={SORTS} />
         <Filters params={params} set={set} categories={categories} concerns={concerns} />
       </Drawer>
     </>

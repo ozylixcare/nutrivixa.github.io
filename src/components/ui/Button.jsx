@@ -4,15 +4,16 @@ import { cx } from '@/utils/format'
 
 const variants = {
   // Raised, tactile plum button with a soft press-in on click
+  // Solid, tactile buttons: a soft lift on hover, a gentle press on click
   primary:
-    'text-white bg-gradient-to-br from-plum-600 to-plum-800 shadow-[6px_6px_16px_rgb(90_12_60/0.28),-4px_-4px_12px_rgb(255_255_255/0.9)] hover:from-plum-500 hover:to-plum-700 active:shadow-[inset_3px_3px_8px_rgb(0_0_0/0.25)]',
+    'text-white bg-aubergine shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_8px_20px_-8px_rgb(63_10_43/0.55)] hover:bg-plum-700 hover:-translate-y-px active:translate-y-0 active:shadow-[inset_0_2px_6px_rgb(0_0_0/0.3)]',
   accent:
-    'text-white bg-gradient-to-br from-berry-500 to-berry-700 shadow-[6px_6px_16px_rgb(158_28_114/0.28),-4px_-4px_12px_rgb(255_255_255/0.9)] hover:from-berry-400 hover:to-berry-600 active:shadow-[inset_3px_3px_8px_rgb(0_0_0/0.25)]',
+    'text-white bg-berry-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_8px_20px_-8px_rgb(158_28_114/0.55)] hover:bg-berry-700 hover:-translate-y-px active:translate-y-0 active:shadow-[inset_0_2px_6px_rgb(0_0_0/0.3)]',
   leaf:
-    'text-white bg-gradient-to-br from-leaf-500 to-leaf-700 shadow-[6px_6px_16px_rgb(62_94_44/0.25),-4px_-4px_12px_rgb(255_255_255/0.9)] hover:from-leaf-400 hover:to-leaf-600 active:shadow-[inset_3px_3px_8px_rgb(0_0_0/0.25)]',
-  secondary: 'neo-sm text-plum-800 hover:text-berry-700 active:shadow-[var(--shadow-neo-in)]',
-  outline: 'border-2 border-plum-300 text-plum-800 hover:border-plum-500 hover:bg-plum-50',
-  ghost: 'text-plum-800 hover:bg-plum-100/70',
+    'text-white bg-leaf-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_8px_20px_-8px_rgb(62_94_44/0.5)] hover:bg-leaf-700 hover:-translate-y-px active:translate-y-0',
+  secondary: 'bg-white text-aubergine ring-1 ring-line shadow-[0_1px_2px_rgb(63_10_43/0.05)] hover:ring-plum-300 active:bg-mist',
+  outline: 'ring-1 ring-aubergine/30 text-aubergine hover:ring-aubergine hover:bg-white',
+  ghost: 'text-aubergine hover:bg-mist',
   danger: 'text-white bg-red-700 hover:bg-red-800 shadow-[4px_4px_12px_rgb(185_28_28/0.25)]',
 }
 const sizes = {
@@ -59,7 +60,7 @@ export function IconButton({ label, className, active, children, size = 'md', ..
       className={cx(
         'relative inline-flex shrink-0 items-center justify-center rounded-full transition-all duration-200',
         size === 'sm' ? 'size-9' : 'size-11',
-        active ? 'neo-in text-berry-600' : 'neo-sm text-plum-700 hover:text-berry-600 active:shadow-[var(--shadow-neo-in)]',
+        active ? 'bg-mist text-berry-600 ring-1 ring-berry-300' : 'bg-white text-aubergine ring-1 ring-line hover:ring-plum-300 hover:text-berry-600 active:bg-mist',
         className,
       )}
       {...rest}

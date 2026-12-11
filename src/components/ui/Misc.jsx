@@ -93,14 +93,14 @@ export function QuantityStepper({ value, onChange, min = 1, max = 99, size = 'md
 /** Accordion built on <details> for native keyboard and screen-reader support. */
 export function Accordion({ items, className }) {
   return (
-    <div className={cx('space-y-3', className)}>
+    <div className={cx('border-t border-line', className)}>
       {items.map((it, i) => (
-        <details key={it.id || i} className="group neo-sm rounded-2xl open:shadow-[var(--shadow-neo)]">
-          <summary className="flex list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-plum-800 [&::-webkit-details-marker]:hidden">
+        <details key={it.id || i} className="group border-b border-line">
+          <summary className="flex list-none items-center justify-between gap-4 py-5 text-[17px] font-semibold text-aubergine transition hover:text-berry-700 [&::-webkit-details-marker]:hidden">
             <span>{it.q || it.title}</span>
-            <ChevronDown className="size-5 shrink-0 text-berry-600 transition group-open:rotate-180" aria-hidden />
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-mist transition duration-300 group-open:rotate-180 group-open:bg-aubergine group-open:text-white"><ChevronDown className="size-4" aria-hidden /></span>
           </summary>
-          <div className="px-5 pb-5 text-ink-soft">{it.a || it.content}</div>
+          <div className="max-w-2xl pb-6 leading-relaxed text-ink-soft">{it.a || it.content}</div>
         </details>
       ))}
     </div>
@@ -120,7 +120,7 @@ export function Tabs({ tabs, className }) {
   }
   return (
     <div className={className}>
-      <div role="tablist" className="no-scrollbar neo-in flex gap-1 overflow-x-auto rounded-full p-1.5" onKeyDown={onKey}>
+      <div role="tablist" className="no-scrollbar flex gap-7 overflow-x-auto border-b border-line" onKeyDown={onKey}>
         {tabs.map((t, i) => (
           <button
             key={t.label}
@@ -130,7 +130,7 @@ export function Tabs({ tabs, className }) {
             aria-controls={`${base}-panel-${i}`}
             tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)}
-            className={cx('shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition', active === i ? 'neo-sm text-berry-700' : 'text-ink-soft hover:text-plum-800')}
+            className={cx('-mb-px shrink-0 border-b-2 pb-3 pt-1 text-[15px] font-semibold transition', active === i ? 'border-aubergine text-aubergine' : 'border-transparent text-ink-soft hover:text-aubergine')}
           >
             {t.label}
           </button>
@@ -171,7 +171,7 @@ export function SectionHeading({ eyebrow, title, intro, action, align = 'left', 
     <div ref={ref} className={cx('reveal mb-8 flex flex-col gap-4 sm:mb-10', align === 'center' ? 'items-center text-center' : 'sm:flex-row sm:items-end sm:justify-between')}>
       <div className={align === 'center' ? 'max-w-2xl' : 'max-w-2xl'}>
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-        <H className="text-3xl sm:text-4xl">{title}</H>
+        <H className="display-lg">{title}</H>
         {intro && <p className="mt-3 text-ink-soft">{intro}</p>}
       </div>
       {action}
@@ -209,14 +209,12 @@ export function HealthDisclaimer({ className }) {
 /** Page header band used on inner pages. */
 export function PageHeader({ eyebrow, title, intro, children }) {
   return (
-    <header className="relative overflow-hidden">
-      <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-berry-300/15 blur-3xl" aria-hidden />
-      <div className="pointer-events-none absolute -left-16 top-10 size-56 rounded-full bg-leaf-300/20 blur-3xl" aria-hidden />
-      <div className="container-x relative py-10 sm:py-14">
+    <header className="relative">
+      <div className="container-x relative pb-10 pt-8 sm:pb-14 sm:pt-12">
         {children}
-        {eyebrow && <p className="eyebrow mt-4">{eyebrow}</p>}
-        <h1 className="mt-2 text-4xl sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-3 max-w-2xl text-lg text-ink-soft">{intro}</p>}
+        {eyebrow && <p className="eyebrow mt-6">{eyebrow}</p>}
+        <h1 className="display-lg mt-3">{title}</h1>
+        {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{intro}</p>}
       </div>
     </header>
   )
