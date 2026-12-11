@@ -1,0 +1,12 @@
+{
+  "name": "Nutrivixa Healthcare",
+  "short_name": "Nutrivixa",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f0f4",
+  "theme_color": "#5a0c3c",
+  "icons": [
+    { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "brand/logo-mark.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}

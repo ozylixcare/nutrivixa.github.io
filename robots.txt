@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /nutrivixa.github.io/admin
+Disallow: /nutrivixa.github.io/account
+Disallow: /nutrivixa.github.io/checkout
+Disallow: /nutrivixa.github.io/cart
+
+Sitemap: https://ozylixcare.github.io/nutrivixa.github.io/sitemap.xml
