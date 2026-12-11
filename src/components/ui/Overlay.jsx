@@ -81,18 +81,17 @@ export function Drawer({ open, onClose, title, side = 'right', children, footer 
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={cx('glass absolute flex flex-col', side === 'bottom' ? 'inset-x-0 bottom-0 max-h-[85dvh] rounded-t-[1.75rem]' : 'top-0 h-full w-[min(88vw,380px)]', side === 'right' && 'right-0 rounded-l-3xl', side === 'left' && 'left-0 rounded-r-3xl')}
-        style={{ background: 'rgb(255 255 255 / 0.9)', animation: side === 'bottom' ? 'sheet-up .32s cubic-bezier(.2,.8,.2,1) both' : 'fade-in .25s ease-out both' }}
+        className={cx('glass absolute top-0 flex h-full w-[min(88vw,380px)] flex-col', side === 'right' ? 'right-0 rounded-l-3xl' : 'left-0 rounded-r-3xl')}
+        style={{ background: 'rgb(251 247 250 / 0.86)', animation: 'fade-in .25s ease-out both' }}
       >
-        {side === 'bottom' && <span className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-plum-200" aria-hidden />}
-        <div className="flex items-center justify-between border-b border-line/70 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-white/60 px-5 py-4">
           <h2 className="text-xl">{title}</h2>
           <button onClick={onClose} className="neo-sm grid size-9 place-items-center rounded-full text-plum-700" aria-label="Close panel">
             <X className="size-4" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <div className="border-t border-line/70 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
+        {footer && <div className="border-t border-white/60 px-5 py-4">{footer}</div>}
       </aside>
     </div>,
     document.body,

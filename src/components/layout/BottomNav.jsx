@@ -7,10 +7,10 @@ import { MobileMenu } from './MobileMenu'
 import { cx } from '@/utils/format'
 
 const itemCls = ({ isActive }) =>
-  cx('relative my-1.5 flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] text-[11px] font-semibold transition active:scale-95', isActive ? 'bg-aubergine/[0.07] text-aubergine' : 'text-ink-soft')
+  cx('relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-semibold transition', isActive ? 'text-berry-700' : 'text-plum-800/80')
 
 function Dot({ active }) {
-  return <span className={cx('absolute -top-1.5 h-[3px] w-5 rounded-full bg-berry-600 transition', active ? 'opacity-100' : 'opacity-0')} aria-hidden />
+  return <span className={cx('absolute -top-0.5 h-1 w-6 rounded-full bg-berry-600 transition', active ? 'opacity-100' : 'opacity-0')} aria-hidden />
 }
 
 /** Glass bottom navigation for phones and tablets: Home, Shop, Cart, Account, Menu. */

@@ -40,31 +40,25 @@
   --color-leaf-800: #2f4721;
 
   /* Neomorphic surface: a soft plum-tinted white */
-  /* Porcelain base: a cool, faintly rose white (not cream) */
-  --color-surface: #faf7f8;
-  --color-surface-raised: #ffffff;
-  --color-surface-sunken: #f2e8ee;
-  --color-mist: #f2e8ee;
-  --color-sage-mist: #e9efdf;
-  --color-aubergine: #3f0a2b;
-  --color-ink: #24101c;
-  --color-ink-soft: #5e4a56;
-  --color-line: #e8dce3;
+  --color-surface: #f6f0f4;
+  --color-surface-raised: #fbf7fa;
+  --color-surface-sunken: #ede4ea;
+  --color-ink: #2a0a1d;
+  --color-ink-soft: #5b4553;
+  --color-line: #e4d5df;
 
-  /* Bodoni echoes the high-contrast serif of the logo's wordmark */
-  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', Georgia, serif;
-  --font-sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --radius-xl: 1rem;
   --radius-2xl: 1.375rem;
   --radius-3xl: 1.875rem;
 
   /* Neomorphic depth: light from top-left, plum-tinted shade bottom-right */
-  /* Soft depth, kept subtle: a quiet lift rather than a heavy emboss */
-  --shadow-neo: 0 1px 2px rgb(63 10 43 / 0.04), 0 10px 30px -12px rgb(63 10 43 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.9);
-  --shadow-neo-sm: 0 1px 2px rgb(63 10 43 / 0.05), 0 6px 16px -8px rgb(63 10 43 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.9);
-  --shadow-neo-lg: 0 2px 4px rgb(63 10 43 / 0.04), 0 30px 60px -24px rgb(63 10 43 / 0.25);
-  --shadow-neo-in: inset 0 2px 5px rgb(63 10 43 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.8);
+  --shadow-neo: 8px 8px 20px rgb(90 12 60 / 0.11), -8px -8px 20px rgb(255 255 255 / 0.95);
+  --shadow-neo-sm: 4px 4px 10px rgb(90 12 60 / 0.10), -4px -4px 10px rgb(255 255 255 / 0.95);
+  --shadow-neo-lg: 16px 16px 40px rgb(90 12 60 / 0.13), -12px -12px 32px rgb(255 255 255 / 0.95);
+  --shadow-neo-in: inset 4px 4px 10px rgb(90 12 60 / 0.12), inset -4px -4px 10px rgb(255 255 255 / 0.95);
   --shadow-glass: 0 10px 40px rgb(60 0 36 / 0.16);
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;

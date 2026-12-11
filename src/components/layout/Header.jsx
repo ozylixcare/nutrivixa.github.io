@@ -20,7 +20,7 @@ function CountBadge({ n }) {
 
 function HeaderIcon({ to, label, children, count, className }) {
   return (
-    <Link to={to} aria-label={count ? `${label} (${count})` : label} title={label} className={cx('relative grid size-11 place-items-center rounded-full text-aubergine transition hover:bg-mist hover:text-berry-600', className)}>
+    <Link to={to} aria-label={count ? `${label} (${count})` : label} title={label} className={cx('neo-sm relative grid size-10 place-items-center rounded-full text-plum-700 transition hover:text-berry-600 active:shadow-[var(--shadow-neo-in)]', className)}>
       {children}
       <CountBadge n={count} />
     </Link>
@@ -71,15 +71,9 @@ export function Header() {
   return (
     <>
       {settings.announcement && (
-        <div className="overflow-hidden bg-aubergine py-2 text-xs text-plum-100 sm:text-[13px]">
-          <p className="hidden text-center sm:block">{settings.announcement}</p>
-          {/* Mobile: a slow, looping ticker (static when reduced motion is on) */}
-          <div className="flex w-max animate-[ticker_28s_linear_infinite] gap-12 whitespace-nowrap motion-reduce:animate-none sm:hidden" aria-label={settings.announcement}>
-            {[0, 1, 2].map((i) => <span key={i} aria-hidden={i > 0}>{settings.announcement}</span>)}
-          </div>
-        </div>
+        <div className="bg-plum-800 px-4 py-2 text-center text-xs font-medium text-plum-50 sm:text-sm">{settings.announcement}</div>
       )}
-      <header className={cx('sticky top-0 z-50 transition-all duration-300', scrolled ? 'border-b border-line/70 bg-surface/80 backdrop-blur-xl' : 'bg-surface')}>
+      <header className={cx('sticky top-0 z-50 transition-all duration-300', scrolled ? 'glass border-x-0 border-t-0' : 'bg-surface')}>
         <div className="container-x flex h-[var(--header-h)] items-center gap-4">
           <Logo className="h-10 sm:h-11" />
           <nav aria-label="Main" className="ml-6 hidden flex-1 lg:block">
@@ -88,7 +82,7 @@ export function Header() {
                 const active = n.to.includes('?') ? pathname + search === n.to : pathname.startsWith(n.to)
                 return (
                   <li key={n.to}>
-                    <NavLink to={n.to} aria-current={active ? 'page' : undefined} className={cx('relative px-3 py-2 text-[15px] font-medium transition after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:bg-aubergine after:transition-transform after:duration-300', active ? 'text-aubergine after:scale-x-100' : 'text-ink-soft after:scale-x-0 hover:text-aubergine hover:after:scale-x-100')}>
+                    <NavLink to={n.to} aria-current={active ? 'page' : undefined} className={cx('rounded-full px-3.5 py-2 text-sm font-semibold transition', active ? 'neo-in text-berry-700' : 'text-plum-800 hover:text-berry-700')}>
                       {n.label}
                     </NavLink>
                   </li>
@@ -96,8 +90,8 @@ export function Header() {
               })}
             </ul>
           </nav>
-          <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
-            <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search products" title="Search" className="grid size-11 place-items-center rounded-full text-aubergine transition hover:bg-mist hover:text-berry-600">
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search products" title="Search" className="neo-sm grid size-10 place-items-center rounded-full text-plum-700 hover:text-berry-600">
               <Search className="size-[18px]" />
             </button>
             <HeaderIcon to="/wishlist" label="Wishlist" count={wishlist.count} className="hidden sm:grid">

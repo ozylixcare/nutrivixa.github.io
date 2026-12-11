@@ -12,8 +12,8 @@
     min-height: 100dvh;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-normal text-aubergine;
-    letter-spacing: -0.012em;
+    @apply font-display text-plum-800;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -32,9 +32,9 @@
 
 /* ---------- Neomorphic & glass primitives ---------- */
 @layer components {
-  .neo { background: var(--color-surface-raised); box-shadow: var(--shadow-neo); }
-  .neo-sm { background: var(--color-surface-raised); box-shadow: var(--shadow-neo-sm); }
-  .neo-lg { background: var(--color-surface-raised); box-shadow: var(--shadow-neo-lg); }
+  .neo { background: var(--color-surface); box-shadow: var(--shadow-neo); }
+  .neo-sm { background: var(--color-surface); box-shadow: var(--shadow-neo-sm); }
+  .neo-lg { background: var(--color-surface); box-shadow: var(--shadow-neo-lg); }
   .neo-in { background: var(--color-surface-sunken); box-shadow: var(--shadow-neo-in); }
 
   .glass {
@@ -52,18 +52,12 @@
   }
 
   .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
-  .section { @apply py-14 sm:py-20 lg:py-28; }
-  /* Small sentence-case kicker in italic display type (no tracked caps) */
-  .eyebrow { @apply font-display text-[15px] italic text-berry-600; }
-
-  /* The arch: the one signature shape, echoing the ring around the logo */
-  .arch { border-radius: 999px 999px 28px 28px; }
-  .display-xl { @apply font-display font-normal leading-[0.95] tracking-[-0.02em]; font-size: clamp(2.6rem, 5.6vw, 4.9rem); font-variation-settings: 'opsz' 96; }
-  .display-lg { @apply font-display font-normal leading-[1.02] tracking-[-0.015em]; font-size: clamp(2.1rem, 4.6vw, 3.75rem); font-variation-settings: 'opsz' 72; }
+  .section { @apply py-12 sm:py-16 lg:py-20; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-berry-600; }
 
   /* Placeholder text that must be replaced before launch */
   .placeholder-chip {
-    @apply inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl text-left border border-dashed border-berry-400/70 bg-berry-300/10 px-2 py-0.5 text-[11px] font-semibold text-berry-700;
+    @apply inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl text-left border border-dashed border-berry-400 bg-berry-300/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-berry-700;
   }
 
   /* Long-form article / legal text */
@@ -86,32 +80,6 @@
 .js .reveal:not(.is-visible) { opacity: 0; transform: translateY(16px); }
 .js .reveal { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 
-/* Scroll-linked entrance for elements marked .scroll-rise (progressive enhancement) */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-rise { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
-    @keyframes rise-in { from { opacity: 0; transform: translateY(40px) scale(0.98); } to { opacity: 1; transform: none; } }
-  }
-}
-
-@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
-@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(calc(-100% / 3)); } }
-@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-/* Headline line reveal used once, in the hero */
-.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
-.line-mask > span { display: block; animation: line-up 1s cubic-bezier(0.2, 0.75, 0.15, 1) both; }
-@keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
-
-/* 3D tilt surface (driven by useTilt) */
-.tilt { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); transform-style: preserve-3d; will-change: transform; }
-.tilt.is-tilting { transition-duration: 0.08s; }
-.tilt-pop { transform: translateZ(40px); }
-
-/* Lenis smooth scroll */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-
 /* Floating elements sit above the mobile bottom bar and sticky add-to-cart */
 .float-bottom {
   bottom: calc(var(--bottom-nav-h) + var(--sticky-bar-h) + 16px + env(safe-area-inset-bottom));
@@ -128,7 +96,5 @@ html.lenis, html.lenis body { height: auto; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .tilt { transform: none !important; }
-  .line-mask > span { animation: none; }
   .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
 }
