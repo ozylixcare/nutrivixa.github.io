@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-plum-800;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-plum-200); color: var(--color-plum-900); }
+
+  /* Visible, branded focus ring for keyboard users */
+  :focus-visible {
+    outline: 3px solid var(--color-berry-500);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+  button, [role='button'], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  img { max-width: 100%; }
+}
+
+/* ---------- Neomorphic & glass primitives ---------- */
+@layer components {
+  .neo { background: var(--color-surface); box-shadow: var(--shadow-neo); }
+  .neo-sm { background: var(--color-surface); box-shadow: var(--shadow-neo-sm); }
+  .neo-lg { background: var(--color-surface); box-shadow: var(--shadow-neo-lg); }
+  .neo-in { background: var(--color-surface-sunken); box-shadow: var(--shadow-neo-in); }
+
+  .glass {
+    background: rgb(255 255 255 / 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow: var(--shadow-glass);
+  }
+  .glass-dark {
+    background: rgb(60 0 36 / 0.72);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-12 sm:py-16 lg:py-20; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-berry-600; }
+
+  /* Placeholder text that must be replaced before launch */
+  .placeholder-chip {
+    @apply inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl text-left border border-dashed border-berry-400 bg-berry-300/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-berry-700;
+  }
+
+  /* Long-form article / legal text */
+  .prose-nv { @apply text-ink-soft leading-relaxed; }
+  .prose-nv h2 { @apply mt-10 mb-3 text-2xl; }
+  .prose-nv h3 { @apply mt-6 mb-2 text-xl; }
+  .prose-nv p { @apply my-4; }
+  .prose-nv ul { @apply my-4 list-disc space-y-1 pl-6; }
+  .prose-nv ol { @apply my-4 list-decimal space-y-1 pl-6; }
+  .prose-nv a { @apply font-semibold text-berry-700 underline underline-offset-2; }
+  .prose-nv strong { @apply text-ink; }
+}
+
+/* Hide scrollbars on horizontal carousels while keeping them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Reveal-on-scroll (see useReveal). Content is visible without JS. */
+.reveal { opacity: 1; }
+.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(16px); }
+.js .reveal { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Floating elements sit above the mobile bottom bar and sticky add-to-cart */
+.float-bottom {
+  bottom: calc(var(--bottom-nav-h) + var(--sticky-bar-h) + 16px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .float-bottom { bottom: 24px; }
+}
+
+/* Respect reduced-motion: no movement, no smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
+}

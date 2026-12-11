@@ -1,0 +1,87 @@
+/*
+ * NUTRIVIXA THEME — the single source of truth for brand colours, type,
+ * radii and depth. Colours were sampled from the official Nutrivixa
+ * Healthcare logo:
+ *   plum   #5a0c3c  wordmark and figure
+ *   berry  #9e1c72  the dot over the "i" and the ring highlight
+ *   leaf   #648439  leaf mid-tone (dark #3e5e2c, light #a0bf58)
+ * Change a value here and every page follows.
+ */
+@theme {
+  /* Plum: primary brand colour (wordmark) */
+  --color-plum-50: #fbf4f8;
+  --color-plum-100: #f5e6ef;
+  --color-plum-200: #ebcae0;
+  --color-plum-300: #d9a3c2;
+  --color-plum-400: #b8679a;
+  --color-plum-500: #8c2f68;
+  --color-plum-600: #6c1848;
+  --color-plum-700: #5a0c3c;
+  --color-plum-800: #4a0a32;
+  --color-plum-900: #3c0024;
+  --color-plum-950: #26001a;
+
+  /* Berry: accent (dot and ring in the logo) */
+  --color-berry-300: #e08bbd;
+  --color-berry-400: #c94c95;
+  --color-berry-500: #a72273;
+  --color-berry-600: #9e1c72;
+  --color-berry-700: #7d145a;
+
+  /* Leaf: secondary (the two leaves) */
+  --color-leaf-50: #f3f7ea;
+  --color-leaf-100: #e4eecf;
+  --color-leaf-200: #c9dca0;
+  --color-leaf-300: #a0bf58;
+  --color-leaf-400: #87a94a;
+  --color-leaf-500: #648439;
+  --color-leaf-600: #4d6a2f;
+  --color-leaf-700: #3e5e2c;
+  --color-leaf-800: #2f4721;
+
+  /* Neomorphic surface: a soft plum-tinted white */
+  --color-surface: #f6f0f4;
+  --color-surface-raised: #fbf7fa;
+  --color-surface-sunken: #ede4ea;
+  --color-ink: #2a0a1d;
+  --color-ink-soft: #5b4553;
+  --color-line: #e4d5df;
+
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.375rem;
+  --radius-3xl: 1.875rem;
+
+  /* Neomorphic depth: light from top-left, plum-tinted shade bottom-right */
+  --shadow-neo: 8px 8px 20px rgb(90 12 60 / 0.11), -8px -8px 20px rgb(255 255 255 / 0.95);
+  --shadow-neo-sm: 4px 4px 10px rgb(90 12 60 / 0.10), -4px -4px 10px rgb(255 255 255 / 0.95);
+  --shadow-neo-lg: 16px 16px 40px rgb(90 12 60 / 0.13), -12px -12px 32px rgb(255 255 255 / 0.95);
+  --shadow-neo-in: inset 4px 4px 10px rgb(90 12 60 / 0.12), inset -4px -4px 10px rgb(255 255 255 / 0.95);
+  --shadow-glass: 0 10px 40px rgb(60 0 36 / 0.16);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-pop: pop 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+:root {
+  /* Layout heights used to keep floating UI off each other on mobile */
+  --header-h: 64px;
+  --bottom-nav-h: 68px;
+  --sticky-bar-h: 0px;
+}
