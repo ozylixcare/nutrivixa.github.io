@@ -25,7 +25,7 @@ export function HeroSlider({ banners, loading }) {
     return () => clearInterval(t)
   }, [count, reduced, playing, hovered])
 
-  if (loading) return <div className="container-x pt-4"><Skeleton className="aspect-[4/5] w-full rounded-[2rem] sm:aspect-[16/9] lg:aspect-[21/9]" /></div>
+  if (loading) return <div className="container-x pt-4"><Skeleton className="aspect-[16/9] w-full rounded-[2rem] lg:aspect-[21/9]" /></div>
   if (!count) return null
 
   return (
@@ -55,17 +55,17 @@ export function HeroSlider({ banners, loading }) {
               className="relative w-full shrink-0"
             >
               <ImageSlot image={b.image} ratio="banner" rounded="rounded-none" priority={i === 0} label="Banner image — add in admin" />
-              <div className="absolute inset-0 flex items-end p-4 sm:items-center sm:p-10 lg:p-16">
-                <div className="flat max-w-lg rounded-3xl p-6 shadow-[var(--shadow-glass)] sm:p-8">
+              <div className="p-5 sm:absolute sm:inset-0 sm:flex sm:items-center sm:p-8 lg:p-16">
+                <div className="sm:max-w-md sm:border sm:border-plum-800/10 sm:bg-white sm:rounded-3xl sm:p-6 sm:shadow-[var(--shadow-glass)] lg:max-w-lg lg:p-8">
                   {b.eyebrow && <p className="eyebrow">{b.eyebrow}</p>}
                   {i === 0 ? (
-                    <h1 className="mt-2 text-3xl leading-tight sm:text-5xl">{b.title}</h1>
+                    <h1 className="mt-2 text-2xl leading-tight sm:text-3xl lg:text-5xl">{b.title}</h1>
                   ) : (
-                    <h2 className="mt-2 text-3xl leading-tight sm:text-5xl">{b.title}</h2>
+                    <h2 className="mt-2 text-2xl leading-tight sm:text-3xl lg:text-5xl">{b.title}</h2>
                   )}
-                  {b.subtitle && <p className="mt-3 text-ink-soft sm:text-lg">{b.subtitle}</p>}
+                  {b.subtitle && <p className="mt-2 text-ink-soft lg:mt-3 lg:text-lg">{b.subtitle}</p>}
                   {b.cta && (
-                    <Button to={b.cta.to} className="mt-5" tabIndex={i === index ? 0 : -1}>
+                    <Button to={b.cta.to} className="mt-4 lg:mt-5" tabIndex={i === index ? 0 : -1}>
                       {b.cta.label}
                     </Button>
                   )}
@@ -76,16 +76,16 @@ export function HeroSlider({ banners, loading }) {
         </div>
 
         {count > 1 && (
-          <div className="absolute right-4 top-4 flex gap-2 sm:right-6 sm:top-6">
+          <div className="absolute right-3 top-3 flex gap-1.5 sm:right-6 sm:top-6 sm:gap-2">
             {!reduced && (
-              <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} className="neo-sm grid size-10 place-items-center rounded-full text-plum-800">
+              <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} className="neo-sm grid size-8 place-items-center rounded-full text-plum-800 sm:size-10">
                 {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
               </button>
             )}
-            <button type="button" onClick={() => go(index - 1)} aria-label="Previous slide" className="neo-sm grid size-10 place-items-center rounded-full text-plum-800">
+            <button type="button" onClick={() => go(index - 1)} aria-label="Previous slide" className="neo-sm grid size-8 place-items-center rounded-full text-plum-800 sm:size-10">
               <ChevronLeft className="size-5" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Next slide" className="neo-sm grid size-10 place-items-center rounded-full text-plum-800">
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next slide" className="neo-sm grid size-8 place-items-center rounded-full text-plum-800 sm:size-10">
               <ChevronRight className="size-5" />
             </button>
           </div>

@@ -4,7 +4,7 @@ import { asset } from '@/config/env'
 import { BRAND } from '@/config/brand'
 import { cx } from '@/utils/format'
 
-const RATIOS = { square: 'aspect-square', portrait: 'aspect-[4/5]', landscape: 'aspect-[4/3]', wide: 'aspect-[16/9]', banner: 'aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]', card: 'aspect-[3/2]' }
+const RATIOS = { square: 'aspect-square', portrait: 'aspect-[4/5]', landscape: 'aspect-[4/3]', wide: 'aspect-[16/9]', banner: 'aspect-[16/9] lg:aspect-[21/9]', card: 'aspect-[3/2]' }
 
 /**
  * Every image on the site goes through this component.
