@@ -11,7 +11,7 @@
 import * as seed from './data.js'
 import { linePricing, shippingFor, couponDiscount, round2 } from '@/utils/pricing'
 
-const DB_KEY = 'nv_mock_db_v1'
+const DB_KEY = 'nv_mock_db_v2'
 const TOKEN_KEY = 'nv_token'
 const ADMIN_TOKEN_KEY = 'nv_admin_token'
 
@@ -49,7 +49,11 @@ function load() {
   if (db) return db
   try {
     const raw = localStorage.getItem(DB_KEY)
-    db = raw ? { ...freshDb(), ...JSON.parse(raw) } : freshDb()
+    if (raw) {
+      const fresh = freshDb()
+      const saved = JSON.parse(raw)
+      db = { ...fresh, ...saved, pageContent: { ...fresh.pageContent, ...saved.pageContent } }
+    } else db = freshDb()
   } catch {
     db = freshDb()
   }
@@ -108,10 +112,30 @@ function requireAdmin() {
   if (!localStorage.getItem(ADMIN_TOKEN_KEY)) throw new ApiError(401, 'Admin login required')
 }
 
+/* Launch checklist shown on the admin dashboard. The Phase 2 API should return the same shape. */
+function setupChecklist() {
+  const placeholders = (obj) => (JSON.stringify(obj || {}).match(/\[[^\]"]+\]/g) || []).length
+  const s = db.settings || {}
+  const noImage = db.products.filter((p) => !p.images?.[0]?.src).length
+  const bannersNoImage = db.banners.filter((b) => !b.image?.src).length
+  const homeLeft = placeholders(db.pageContent.home)
+  const aboutLeft = placeholders(db.pageContent.about)
+  const sampleProducts = db.products.filter((p) => p.isSample).length
+  return [
+    { id: 'products', label: sampleProducts ? `Replace the sample product details (${sampleProducts})` : 'Product details added', done: !sampleProducts, to: '/admin/products' },
+    { id: 'productImages', label: noImage ? `Add product photos (${noImage} missing)` : 'Product photos added', done: !noImage, to: '/admin/products' },
+    { id: 'banners', label: bannersNoImage ? `Add banner images (${bannersNoImage} missing)` : 'Banner images added', done: !bannersNoImage, to: '/admin/banners' },
+    { id: 'home', label: homeLeft ? `Fill in homepage placeholders (${homeLeft})` : 'Homepage text complete', done: !homeLeft, to: '/admin/pages' },
+    { id: 'about', label: aboutLeft ? `Fill in About page placeholders (${aboutLeft})` : 'About page complete', done: !aboutLeft, to: '/admin/pages' },
+    { id: 'whatsapp', label: s.whatsappNumber ? 'WhatsApp number set' : 'Add the WhatsApp number', done: !!s.whatsappNumber, to: '/admin/settings' },
+    { id: 'contact', label: s.supportEmail && !placeholders(s.supportEmail) ? 'Support email set' : 'Add the support email and phone', done: !!s.supportEmail && !placeholders(s.supportEmail), to: '/admin/settings' },
+  ]
+}
+
 /* Sample orders so tracking and returns can be tried immediately. */
 function seedOrdersFor(user) {
   const p1 = db.products[0]
-  const p2 = db.products[1]
+  const p2 = db.products[1] || db.products[0]
   const mk = (id, status, daysAgo, items, history) => {
     const lines = items.map(([p, qty]) => {
       const v = p.variants[0]
@@ -440,6 +464,7 @@ const routes = [
       openReturns: db.returns.filter((r) => !['refunded', 'rejected', 'closed'].includes(r.status)).length,
       lowStock,
       recentOrders: [...db.orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6),
+      setup: setupChecklist(),
     }
   }],
   ['GET', '/admin/customers', () => {

@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { concernIcon } from '@/components/ui/concernIcons'
-import { ArrowRight, Check, Leaf, ListChecks, BadgePercent, BookOpenCheck, Truck, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Check, Leaf, ListChecks, BadgePercent, BookOpenCheck, Truck, ShieldCheck, Heart, Sparkles, FlaskConical, Award, Clock, Smile } from 'lucide-react'
+
+/** Icons the admin can pick for homepage benefit cards. */
+export const BENEFIT_ICONS = { ListChecks, BadgePercent, BookOpenCheck, Truck, ShieldCheck, Heart, Sparkles, FlaskConical, Award, Clock, Smile, Leaf }
+const isPlaceholder = (s) => /\[[^\]]+\]/.test(s || '')
 import { Button, ImageSlot, SectionHeading, Stars, Price, Badge, Accordion, PlaceholderChip, Tabs, FormAlert } from '@/components/ui'
 import { ProductGrid } from '@/components/product/ProductCard'
 import { useReveal } from '@/hooks/useReveal'
@@ -15,21 +19,24 @@ function Reveal({ className, children, delay = 0 }) {
 }
 
 /* ---------- Shop by concern ---------- */
-export function ShopByConcern({ concerns }) {
+export function ShopByConcern({ concerns, content = {} }) {
   return (
     <section className="section container-x" aria-labelledby="concern-h">
-      <SectionHeading eyebrow="Shop by concern" title={<span id="concern-h">What would you like support with?</span>} intro="Start with what matters to you. Each collection brings together products made for that part of your routine." />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <SectionHeading eyebrow="Shop by concern" title={<span id="concern-h">{content.concernsTitle || 'What would you like support with?'}</span>} intro={content.concernsIntro} />
+      <div className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
         {concerns.map((c, i) => {
           const Icon = concernIcon(c.icon)
           return (
             <Reveal key={c.id} delay={i * 60}>
-              <Link to={`/shop?concern=${c.slug}`} className="group flat flex h-full flex-col items-center rounded-3xl p-5 text-center transition hover:-translate-y-1 hover:shadow-[var(--shadow-flat)]">
-                <span className="neo-in grid size-16 place-items-center rounded-full text-berry-600 transition group-hover:text-leaf-600">
-                  <Icon className="size-7" aria-hidden />
+              <Link to={`/shop?concern=${c.slug}`} className="group flat flex h-full items-center gap-4 rounded-2xl p-3 text-left transition sm:flex-col sm:gap-0 sm:rounded-3xl sm:p-5 sm:text-center hover:-translate-y-1 hover:shadow-[var(--shadow-flat)]">
+                <span className="neo-in grid size-12 shrink-0 place-items-center rounded-full text-berry-600 transition group-hover:text-leaf-600 sm:size-16">
+                  <Icon className="size-6 sm:size-7" aria-hidden />
                 </span>
-                <span className="mt-4 font-display text-lg font-semibold text-plum-800">{c.name}</span>
-                <span className="mt-1 text-xs text-ink-soft">{c.short}</span>
+                <span className="min-w-0 flex-1 sm:flex-none">
+                  <span className="block font-display text-lg font-semibold text-plum-800 sm:mt-4">{c.name}</span>
+                  <span className="mt-0.5 block text-xs text-ink-soft sm:mt-1">{c.short}</span>
+                </span>
+                <ArrowRight className="size-4 shrink-0 text-plum-400 sm:hidden" aria-hidden />
               </Link>
             </Reveal>
           )
@@ -48,7 +55,7 @@ export function ProductSpotlight({ product }) {
       <div className="container-x">
         <div className="flat grid items-center gap-8 overflow-hidden rounded-[2rem] p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-12">
           <Reveal>
-            <ImageSlot image={product.images?.[0]} ratio="square" label="Product image — add in admin" />
+            <ImageSlot image={product.images?.[0]} ratio="aspect-[4/3] lg:aspect-square" label="Product image — add in admin" />
           </Reveal>
           <Reveal delay={100}>
             <p className="eyebrow">Product spotlight</p>
@@ -81,67 +88,71 @@ export function ProductSpotlight({ product }) {
 }
 
 /* ---------- Product portfolio ---------- */
-export function ProductPortfolio({ products, loading }) {
+export function ProductPortfolio({ products, loading, title }) {
   const pick = (fn) => products.filter(fn).slice(0, 8)
   const tabs = [
-    { label: 'Bestsellers', content: <ProductGrid products={pick((p) => p.bestseller)} loading={loading} count={4} /> },
-    { label: 'New arrivals', content: <ProductGrid products={pick((p) => p.isNew)} loading={loading} count={4} /> },
-    { label: 'All products', content: <ProductGrid products={products.slice(0, 8)} loading={loading} count={8} /> },
-  ]
+    { label: 'Bestsellers', items: pick((p) => p.bestseller), count: 4 },
+    { label: 'New arrivals', items: pick((p) => p.isNew), count: 4 },
+    { label: 'All products', items: products.slice(0, 8), count: 8 },
+  ].filter((x) => loading || x.items.length > 0)
+  const useTabs = !loading && products.length >= 4 && tabs.length > 1
   return (
     <section className="section container-x" aria-labelledby="portfolio-h">
-      <SectionHeading eyebrow="Our products" title={<span id="portfolio-h">The Nutrivixa portfolio</span>} intro="Supplements, drink mixes and teas made for women's everyday routines." action={<Button to="/shop" variant="secondary">Shop all <ArrowRight className="size-4" /></Button>} />
-      <Tabs tabs={tabs} />
+      <SectionHeading eyebrow="Our products" title={<span id="portfolio-h">{title || 'Our products'}</span>} action={<Button to="/shop" variant="secondary">Shop all <ArrowRight className="size-4" /></Button>} />
+      {useTabs
+        ? <Tabs tabs={tabs.map((x) => ({ label: x.label, content: <ProductGrid products={x.items} loading={loading} count={x.count} /> }))} />
+        : <ProductGrid products={products.slice(0, 8)} loading={loading} count={4} />}
     </section>
   )
 }
 
 /* ---------- Benefits ---------- */
-const BENEFITS = [
-  { icon: ListChecks, title: 'Clear labels', text: 'Every ingredient is listed with its amount and why it is there.' },
-  { icon: BadgePercent, title: 'Volume savings', text: 'Buy 2 or 3+ of a product and save automatically.' },
-  { icon: BookOpenCheck, title: 'Learn as you go', text: 'Plain-language articles on PCOS, cycles and hormones.' },
-  { icon: Truck, title: 'Doorstep delivery', text: 'Track every order from your account. [Delivery areas to be confirmed]' },
-]
-export function Benefits() {
+export function Benefits({ content = {} }) {
+  const items = content.benefits || []
+  if (!items.length) return null
   return (
     <section className="section container-x" aria-labelledby="benefits-h">
-      <SectionHeading align="center" eyebrow="Benefits" title={<span id="benefits-h">Made to fit into real life</span>} />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {BENEFITS.map((b, i) => (
-          <Reveal key={b.title} delay={i * 80}>
-            <div className="flat h-full rounded-3xl p-6">
-              <span className="neo-in grid size-14 place-items-center rounded-2xl text-berry-600"><b.icon className="size-6" aria-hidden /></span>
-              <h3 className="mt-5 text-xl">{b.title}</h3>
-              <p className="mt-2 text-sm text-ink-soft">{b.text}</p>
+      <SectionHeading align="center" eyebrow="Benefits" title={<span id="benefits-h">{content.benefitsTitle || 'Why choose us'}</span>} />
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        {items.map((b, i) => {
+          const Icon = BENEFIT_ICONS[b.icon] || Leaf
+          return (
+          <Reveal key={i} delay={i * 80}>
+            <div className="flat flex h-full items-start gap-4 rounded-2xl p-4 sm:block sm:rounded-3xl sm:p-6">
+              <span className="neo-in grid size-12 shrink-0 place-items-center rounded-2xl text-berry-600 sm:size-14"><Icon className="size-6" aria-hidden /></span>
+              <div>
+                <h3 className="text-lg sm:mt-5 sm:text-xl">{b.title}</h3>
+                <p className="mt-1 text-sm text-ink-soft sm:mt-2">{b.text}</p>
+                {isPlaceholder(b.text) && <div className="mt-2"><PlaceholderChip /></div>}
+              </div>
             </div>
           </Reveal>
-        ))}
+          )
+        })}
       </div>
     </section>
   )
 }
 
 /* ---------- How it works ---------- */
-const STEPS = [
-  { title: 'Choose your focus', text: 'Shop by concern or explore the full range. Each product page explains who it is for.' },
-  { title: 'Check with your doctor', text: 'Share the ingredient list with your doctor, especially if you take medication.' },
-  { title: 'Build a steady routine', text: 'Take it consistently, alongside balanced meals, movement and rest.' },
-]
-export function HowItWorks() {
+export function HowItWorks({ content = {} }) {
+  const steps = content.steps || []
+  if (!steps.length) return null
   return (
     <section className="section" aria-labelledby="how-h">
       <div className="container-x">
-        <div className="rounded-[2rem] bg-gradient-to-br from-plum-800 to-plum-950 px-6 py-12 text-white sm:px-12 sm:py-16">
+        <div className="rounded-[2rem] bg-gradient-to-br from-plum-800 to-plum-950 px-5 py-9 text-white sm:px-12 sm:py-16">
           <p className="eyebrow text-berry-300">How it works</p>
-          <h2 id="how-h" className="mt-2 text-3xl text-white sm:text-4xl">Three simple steps</h2>
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.title} delay={i * 100}>
-                <li className="h-full rounded-3xl bg-white/8 p-6 ring-1 ring-white/15">
-                  <span className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-leaf-300 to-leaf-500 font-display text-xl font-bold text-plum-950">{i + 1}</span>
-                  <h3 className="mt-4 text-xl text-white">{s.title}</h3>
-                  <p className="mt-2 text-sm text-plum-100">{s.text}</p>
+          <h2 id="how-h" className="mt-2 text-[1.7rem] text-white sm:text-4xl">{content.howTitle || 'How it works'}</h2>
+          <ol className="mt-6 grid gap-3 sm:mt-10 sm:gap-6 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <Reveal key={i} delay={i * 100}>
+                <li className="flex h-full gap-4 rounded-2xl bg-white/8 p-4 ring-1 ring-white/15 sm:block sm:rounded-3xl sm:p-6">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-leaf-300 to-leaf-500 font-display text-lg font-bold text-plum-950 sm:size-12 sm:text-xl">{i + 1}</span>
+                  <div>
+                    <h3 className="text-lg text-white sm:mt-4 sm:text-xl">{s.title}</h3>
+                    <p className="mt-1 text-sm text-plum-100 sm:mt-2">{s.text}</p>
+                  </div>
                 </li>
               </Reveal>
             ))}
@@ -153,24 +164,18 @@ export function HowItWorks() {
 }
 
 /* ---------- Key ingredients ---------- */
-const INGREDIENTS = [
-  { name: 'Myo-inositol', text: 'A B-vitamin-like compound found naturally in foods such as citrus fruits and beans.' },
-  { name: 'Magnesium', text: 'Contributes to normal muscle function and to the reduction of tiredness and fatigue.' },
-  { name: 'Vitamin B6', text: 'Contributes to the regulation of hormonal activity.' },
-  { name: 'Folate', text: 'Contributes to normal blood formation and cell division.' },
-  { name: 'Iron', text: 'Contributes to the normal formation of red blood cells.' },
-  { name: 'Spearmint', text: 'A refreshing, caffeine-free herb enjoyed as a tea.' },
-]
-export function KeyIngredients() {
+export function KeyIngredients({ content = {} }) {
+  const items = content.ingredients || []
+  if (!items.length) return null
   return (
     <section className="section container-x" aria-labelledby="ingr-h">
-      <SectionHeading eyebrow="Key ingredients" title={<span id="ingr-h">What goes into our formulas</span>} intro="Ingredient amounts are shown on each product page." />
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-        {INGREDIENTS.map((ing, i) => (
-          <Reveal key={ing.name} delay={i * 60}>
-            <div className="flat h-full rounded-3xl p-5">
-              <ImageSlot image={{ src: '', alt: `${ing.name} ingredient image` }} ratio="card" rounded="rounded-2xl" label={false} />
-              <h3 className="mt-4 text-lg">{ing.name}</h3>
+      <SectionHeading eyebrow="Key ingredients" title={<span id="ingr-h">{content.ingredientsTitle || 'Key ingredients'}</span>} intro={content.ingredientsIntro} />
+      <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 md:grid-cols-3">
+        {items.map((ing, i) => (
+          <Reveal key={i} delay={i * 60} className="w-[68%] shrink-0 snap-start sm:w-auto">
+            <div className="flat h-full rounded-3xl p-4 sm:p-5">
+              <ImageSlot image={ing.image?.src ? ing.image : { src: '', alt: `${ing.name} ingredient image` }} ratio="card" rounded="rounded-2xl" label={false} />
+              <h3 className="mt-3 text-lg sm:mt-4">{ing.name}</h3>
               <p className="mt-1 text-sm text-ink-soft">{ing.text}</p>
             </div>
           </Reveal>
@@ -181,26 +186,22 @@ export function KeyIngredients() {
 }
 
 /* ---------- Why Nutrivixa ---------- */
-export function WhyNutrivixa() {
-  const points = [
-    { title: 'Designed for women', text: 'Our range focuses on the phases and needs of women\'s health.' },
-    { title: 'Transparent ingredient lists', text: 'We publish what is inside, how much, and why.' },
-    { title: 'Quality and manufacturing', text: '[Manufacturing and quality details to be provided by Nutrivixa]', placeholder: true },
-    { title: 'Certifications', text: '[Only certifications Nutrivixa actually holds will be listed here]', placeholder: true },
-  ]
+export function WhyNutrivixa({ content = {} }) {
+  const points = content.whyPoints || []
+  if (!points.length) return null
   return (
     <section className="section container-x" aria-labelledby="why-h">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
-        <Reveal><ImageSlot image={{ src: '', alt: 'Lifestyle image — to be added' }} ratio="portrait" label="Lifestyle image — add in admin" /></Reveal>
+      <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-2">
+        <Reveal><ImageSlot image={content.whyImage?.src ? content.whyImage : { src: '', alt: 'Lifestyle image — to be added' }} ratio="aspect-[16/9] lg:aspect-[4/5]" label="Lifestyle image — add in admin" /></Reveal>
         <div>
-          <SectionHeading eyebrow="Why Nutrivixa" title={<span id="why-h">Care you can read the label on</span>} />
-          <ul className="space-y-4">
+          <SectionHeading eyebrow="Why Nutrivixa" title={<span id="why-h">{content.whyTitle || 'Why Nutrivixa'}</span>} />
+          <ul className="space-y-3 sm:space-y-4">
             {points.map((p, i) => (
-              <Reveal key={p.title} delay={i * 80}>
-                <li className="neo-sm flex gap-4 rounded-2xl p-5">
+              <Reveal key={i} delay={i * 80}>
+                <li className="neo-sm flex gap-3 rounded-2xl p-4 sm:gap-4 sm:p-5">
                   <ShieldCheck className="mt-0.5 size-6 shrink-0 text-leaf-600" aria-hidden />
                   <div>
-                    <h3 className="font-sans text-base font-bold text-plum-900">{p.title} {p.placeholder && <PlaceholderChip />}</h3>
+                    <h3 className="font-sans text-base font-bold text-plum-900">{p.title} {isPlaceholder(p.text) && <PlaceholderChip />}</h3>
                     <p className="mt-1 text-sm text-ink-soft">{p.text}</p>
                   </div>
                 </li>

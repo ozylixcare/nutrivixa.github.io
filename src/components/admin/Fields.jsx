@@ -158,7 +158,7 @@ export function SchemaForm({ schema, value, onChange }) {
     <div className="grid gap-4 sm:grid-cols-2">
       {schema.map((f) =>
         f.section ? (
-          <h3 key={f.section} className="mt-4 border-t border-line pt-5 text-lg sm:col-span-full">{f.section}</h3>
+          <h3 key={f.section} className="mt-4 border-t border-line pt-5 text-lg first:mt-0 first:border-0 first:pt-0 sm:col-span-full">{f.section}</h3>
         ) : (
           <FieldControl key={f.name} field={f} value={value[f.name]} all={value} onChange={(v) => onChange({ ...value, [f.name]: v })} />
         ),

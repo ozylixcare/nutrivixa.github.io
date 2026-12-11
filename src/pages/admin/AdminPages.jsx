@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { IndianRupee, ShoppingCart, Users, Package, Star, RotateCcw, AlertTriangle, Check, X, Trash2, Copy, Upload, RefreshCcw } from 'lucide-react'
+import { IndianRupee, ShoppingCart, Users, Package, Star, RotateCcw, AlertTriangle, Check, X, Trash2, Copy, Upload, RefreshCcw, Plus, LayoutTemplate, GalleryHorizontal, Settings, ExternalLink, CircleCheck, Circle, ChevronRight } from 'lucide-react'
 import { Button, Input, Select, Textarea, Modal, Skeleton, ErrorState, EmptyState, FormAlert, Checkbox, ImageSlot, Stars, PlaceholderChip } from '@/components/ui'
 import { ResourceManager } from '@/components/admin/ResourceManager'
 import { SchemaForm, ImageField, fileToDataUrl } from '@/components/admin/Fields'
@@ -39,18 +39,58 @@ export function Dashboard() {
     ['Reviews to moderate', data.pendingReviews, Star, '/admin/reviews'],
     ['Open returns', data.openReturns, RotateCcw, '/admin/returns'],
   ]
+  const actions = [
+    ['Add product', '/admin/products?new=1', Plus],
+    ['Edit homepage', '/admin/pages', LayoutTemplate],
+    ['Banners', '/admin/banners', GalleryHorizontal],
+    ['Site settings', '/admin/settings', Settings],
+  ]
+  const setup = data.setup || []
+  const doneCount = setup.filter((s) => s.done).length
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <H1 intro="Numbers below come from the mock data in this browser.">Dashboard</H1>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <div className="-mt-4 no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+        {actions.map(([label, to, Icon]) => (
+          <Link key={label} to={to} className="neo-sm inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-plum-800 hover:text-berry-700">
+            <Icon className="size-4" aria-hidden /> {label}
+          </Link>
+        ))}
+        <a href={`${import.meta.env.BASE_URL}`} target="_blank" rel="noreferrer" className="neo-sm inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-plum-800 hover:text-berry-700">
+          <ExternalLink className="size-4" aria-hidden /> View store
+        </a>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {cards.map(([label, value, Icon, to]) => (
-          <Link key={label} to={to} className="flat rounded-3xl p-5 transition hover:-translate-y-0.5">
-            <Icon className="size-6 text-berry-600" aria-hidden />
-            <p className="mt-3 text-2xl font-extrabold text-plum-900">{value}</p>
-            <p className="text-sm text-ink-soft">{label}</p>
+          <Link key={label} to={to} className="flat flex items-center gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 sm:block sm:rounded-3xl sm:p-5">
+            <span className="neo-in grid size-10 shrink-0 place-items-center rounded-xl text-berry-600 sm:size-11"><Icon className="size-5" aria-hidden /></span>
+            <span className="min-w-0">
+              <span className="block text-xl font-extrabold text-plum-900 sm:mt-3 sm:text-2xl">{value}</span>
+              <span className="block text-xs text-ink-soft sm:text-sm">{label}</span>
+            </span>
           </Link>
         ))}
       </div>
+      {setup.length > 0 && (
+        <section className="flat rounded-3xl p-5 sm:p-6" aria-labelledby="setup-h">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="setup-h" className="text-xl">Launch checklist</h2>
+            <span className="text-sm font-semibold text-plum-700">{doneCount} of {setup.length} done</span>
+          </div>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-plum-100"><div className="h-full rounded-full bg-gradient-to-r from-berry-500 to-leaf-500" style={{ width: `${(doneCount / setup.length) * 100}%` }} /></div>
+          <ul className="mt-4 divide-y divide-line">
+            {setup.map((s) => (
+              <li key={s.id}>
+                <Link to={s.to} className="flex items-center gap-3 py-3 text-sm hover:text-berry-700">
+                  {s.done ? <CircleCheck className="size-5 shrink-0 text-leaf-600" aria-label="Done" /> : <Circle className="size-5 shrink-0 text-plum-300" aria-label="To do" />}
+                  <span className={s.done ? 'flex-1 text-ink-soft line-through' : 'flex-1 font-semibold text-plum-900'}>{s.label}</span>
+                  <ChevronRight className="size-4 text-plum-300" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="grid gap-6 xl:grid-cols-2">
         <section>
           <h2 className="mb-3 text-xl">Recent orders</h2>
@@ -385,26 +425,74 @@ const aboutSchema = [
   { name: 'certifications', label: 'Certifications', type: 'list', itemLabel: 'certificate', hint: 'List only certifications Nutrivixa actually holds.', fields: [{ name: 'name', label: 'Name' }, { name: 'image', label: 'Certificate image', type: 'image' }] },
   { name: 'company', label: 'Company details', type: 'list', itemLabel: 'detail', fields: [{ name: 'label', label: 'Label' }, { name: 'value', label: 'Value' }] },
 ]
+const ICON_OPTIONS = ['ListChecks', 'BadgePercent', 'BookOpenCheck', 'Truck', 'ShieldCheck', 'Heart', 'Sparkles', 'FlaskConical', 'Award', 'Clock', 'Smile', 'Leaf'].map((v) => ({ value: v, label: v.replace(/([a-z])([A-Z])/g, '$1 $2') }))
+const homeSchema = [
+  { section: 'Show or hide sections' },
+  ...[
+    ['showConcerns', 'Shop by concern'], ['showSpotlight', 'Product spotlight'], ['showProducts', 'Product grid'], ['showBenefits', 'Benefits'],
+    ['showHowItWorks', 'How it works'], ['showIngredients', 'Key ingredients'], ['showWhy', 'Why Nutrivixa'], ['showReviews', 'Reviews'],
+    ['showArticles', 'Journal articles'], ['showFaq', 'FAQ'], ['showNewsletter', 'Newsletter'],
+  ].map(([name, label]) => ({ name, label, type: 'checkbox' })),
+  { section: 'Shop by concern' },
+  { name: 'concernsTitle', label: 'Heading' },
+  { name: 'concernsIntro', label: 'Intro text', type: 'textarea', rows: 2 },
+  { section: 'Products' },
+  { name: 'productsTitle', label: 'Product grid heading', hint: 'The grid appears once you have more than one product. Products are managed under Products.' },
+  { section: 'Benefits' },
+  { name: 'benefitsTitle', label: 'Heading' },
+  { name: 'benefits', label: 'Benefit cards', type: 'list', itemLabel: 'benefit', fields: [{ name: 'icon', label: 'Icon', type: 'select', options: ICON_OPTIONS }, { name: 'title', label: 'Title' }, { name: 'text', label: 'Text', type: 'textarea', rows: 2 }] },
+  { section: 'How it works' },
+  { name: 'howTitle', label: 'Heading' },
+  { name: 'steps', label: 'Steps', type: 'list', itemLabel: 'step', fields: [{ name: 'title', label: 'Title' }, { name: 'text', label: 'Text', type: 'textarea', rows: 2 }] },
+  { section: 'Key ingredients' },
+  { name: 'ingredientsTitle', label: 'Heading' },
+  { name: 'ingredientsIntro', label: 'Intro text' },
+  { name: 'ingredients', label: 'Ingredients', type: 'list', itemLabel: 'ingredient', fields: [{ name: 'name', label: 'Name' }, { name: 'text', label: 'Description', type: 'textarea', rows: 2 }, { name: 'image', label: 'Image', type: 'image' }] },
+  { section: 'Why Nutrivixa' },
+  { name: 'whyTitle', label: 'Heading' },
+  { name: 'whyImage', label: 'Image', type: 'image' },
+  { name: 'whyPoints', label: 'Points', type: 'list', itemLabel: 'point', hint: 'Text in [square brackets] shows a Placeholder label.', fields: [{ name: 'title', label: 'Title' }, { name: 'text', label: 'Text', type: 'textarea', rows: 2 }] },
+]
+const PAGE_EDITORS = {
+  home: { label: 'Homepage', schema: homeSchema, preview: '/' },
+  about: { label: 'About us', schema: aboutSchema, preview: '/about' },
+}
 export function AdminPages() {
+  const [key, setKey] = useState('home')
+  return (
+    <>
+      <H1 intro="Edit the text, images and sections shown on the site. Text in [square brackets] shows a 'Placeholder' label until you replace it. Legal pages stay drafts until you send the approved text.">Page content</H1>
+      <div role="tablist" aria-label="Page" className="mb-5 flex gap-2">
+        {Object.entries(PAGE_EDITORS).map(([k, v]) => (
+          <button key={k} type="button" role="tab" aria-selected={key === k} onClick={() => setKey(k)}
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${key === k ? 'bg-plum-800 text-white' : 'neo-sm text-plum-800'}`}>{v.label}</button>
+        ))}
+      </div>
+      <PageEditor key={key} pageKey={key} />
+    </>
+  )
+}
+function PageEditor({ pageKey }) {
   const toast = useToast()
-  const { data, loading, error, reload, setData } = useAsync(() => adminService.page('about'), [])
+  const cfg = PAGE_EDITORS[pageKey]
+  const { data, loading, error, reload, setData } = useAsync(() => adminService.page(pageKey), [pageKey])
   const [saving, setSaving] = useState(false)
   if (loading) return <Skeleton className="h-64" />
   if (error) return <ErrorState error={error} onRetry={reload} />
   const save = async () => {
     setSaving(true)
-    await adminService.savePage('about', data)
+    await adminService.savePage(pageKey, data)
     setSaving(false)
-    toast('About page saved')
+    toast(`${cfg.label} saved`)
   }
   return (
-    <>
-      <H1 intro="Text in [square brackets] shows a 'Placeholder' label on the site until you replace it. Legal pages are managed as drafts until you send the approved text.">Page content: About us</H1>
-      <div className="flat rounded-3xl p-5 sm:p-7">
-        <SchemaForm schema={aboutSchema} value={data} onChange={setData} />
-        <div className="mt-6 flex gap-3"><Button onClick={save} loading={saving}>Save page</Button><Button to="/about" variant="ghost" target="_blank">Preview</Button></div>
+    <div className="flat rounded-3xl p-5 sm:p-7">
+      <SchemaForm schema={cfg.schema} value={data} onChange={setData} />
+      <div className="sticky bottom-0 -mx-5 mt-6 flex gap-3 border-t border-line bg-white/95 px-5 py-3 sm:-mx-7 sm:px-7">
+        <Button onClick={save} loading={saving}>Save {cfg.label.toLowerCase()}</Button>
+        <Button to={cfg.preview} variant="ghost" target="_blank">Preview</Button>
       </div>
-    </>
+    </div>
   )
 }
 

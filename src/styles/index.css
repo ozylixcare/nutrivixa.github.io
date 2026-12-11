@@ -57,7 +57,7 @@
   }
 
   .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
-  .section { @apply py-12 sm:py-16 lg:py-20; }
+  .section { @apply py-9 sm:py-16 lg:py-20; }
   .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-berry-600; }
 
   /* Placeholder text that must be replaced before launch */

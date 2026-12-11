@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { Plus, Pencil, Trash2, Search } from 'lucide-react'
 import { Button, Modal, EmptyState, ErrorState, Skeleton, FormAlert } from '@/components/ui'
 import { SchemaForm } from './Fields'
@@ -21,6 +22,16 @@ export function ResourceManager({ config }) {
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(null)
   const [q, setQ] = useState('')
+  const [params, setParams] = useSearchParams()
+  const blankForm = () => (config.toForm ? config.toForm(structuredClone(config.defaults || {})) : structuredClone(config.defaults || {}))
+
+  // ?new=1 (from the dashboard quick actions) opens the "Add" form straight away.
+  useEffect(() => {
+    if (params.get('new') !== '1' || loading) return
+    setFormError('')
+    setEditing(blankForm())
+    setParams((p) => { p.delete('new'); return p }, { replace: true })
+  }, [params, loading]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const filtered = useMemo(() => {
     const t = q.trim().toLowerCase()
@@ -63,7 +74,7 @@ export function ResourceManager({ config }) {
           {config.intro && <p className="mt-1 text-sm text-ink-soft">{config.intro}</p>}
         </div>
         {config.canCreate !== false && (
-          <Button onClick={() => { setFormError(''); setEditing(config.toForm ? config.toForm(structuredClone(config.defaults || {})) : structuredClone(config.defaults || {})) }}>
+          <Button onClick={() => { setFormError(''); setEditing(blankForm()) }}>
             <Plus className="size-4" /> Add {config.singular.toLowerCase()}
           </Button>
         )}

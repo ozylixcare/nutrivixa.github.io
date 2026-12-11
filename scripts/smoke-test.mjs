@@ -21,7 +21,7 @@ const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
 }
 const PAGES = [
-  '/', '/shop', '/shop?concern=pcos-wellness', '/shop?q=zzzz', '/product/ovabloom-inositol-blend', '/product/ironbloom-gentle-iron',
+  '/', '/shop', '/shop?concern=pcos-wellness', '/shop?q=zzzz', '/product/ovabloom-inositol-blend',
   '/cart', '/wishlist', '/checkout', '/login', '/register', '/forgot-password', '/about', '/blog', '/blog/what-is-pcos',
   '/contact', '/faq', '/shipping-returns', '/privacy-policy', '/terms', '/disclaimer', '/this-does-not-exist', '/admin/login',
 ]
@@ -110,20 +110,20 @@ async function step(where, fn) {
     await c2.close()
   })
   await step('flow: shop search + filter + empty state', async () => {
-    await page.goto(BASE + '/shop?q=magnesium')
-    await page.getByText('LunaRest Magnesium Drink Mix').first().waitFor()
+    await page.goto(BASE + '/shop?q=inositol')
+    await page.getByText('Ovabloom Inositol Blend').first().waitFor()
     await page.goto(BASE + '/shop?q=nothingmatches')
     await page.getByText('No products match').waitFor()
   })
   await step('flow: product tier pricing + add to cart', async () => {
-    await page.goto(BASE + '/product/cycleease-comfort-capsules')
+    await page.goto(BASE + '/product/ovabloom-inositol-blend')
     await page.getByRole('button', { name: /Buy 3\+/ }).click()
     await page.getByText('You save').first().waitFor()
     await page.locator('div.fixed.inset-x-0').getByRole('button', { name: /Add to cart/ }).click()
     await page.getByText(/added to your cart/).waitFor()
   })
   await step('flow: wishlist toggle + move to cart', async () => {
-    await page.goto(BASE + '/product/glow-within-biotin-gummies')
+    await page.goto(BASE + '/product/ovabloom-inositol-blend')
     await page.getByRole('button', { name: 'Add to wishlist' }).click()
     await page.goto(BASE + '/wishlist')
     await page.getByRole('button', { name: 'Move to cart' }).click()

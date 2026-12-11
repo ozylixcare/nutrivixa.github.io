@@ -168,11 +168,11 @@ export function Breadcrumbs({ items }) {
 export function SectionHeading({ eyebrow, title, intro, action, align = 'left', as: H = 'h2' }) {
   const ref = useReveal()
   return (
-    <div ref={ref} className={cx('reveal mb-8 flex flex-col gap-4 sm:mb-10', align === 'center' ? 'items-center text-center' : 'sm:flex-row sm:items-end sm:justify-between')}>
+    <div ref={ref} className={cx('reveal mb-6 flex flex-col gap-3 sm:mb-10 sm:gap-4', align === 'center' ? 'items-center text-center' : 'sm:flex-row sm:items-end sm:justify-between')}>
       <div className={align === 'center' ? 'max-w-2xl' : 'max-w-2xl'}>
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-        <H className="text-3xl sm:text-4xl">{title}</H>
-        {intro && <p className="mt-3 text-ink-soft">{intro}</p>}
+        <H className="text-[1.7rem] leading-tight sm:text-4xl">{title}</H>
+        {intro && <p className="mt-2 text-sm text-ink-soft sm:mt-3 sm:text-base">{intro}</p>}
       </div>
       {action}
     </div>
