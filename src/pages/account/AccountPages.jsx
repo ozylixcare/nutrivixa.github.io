@@ -13,7 +13,7 @@ import { rules, validate } from '@/utils/validation'
 import { formatDate, formatMoney } from '@/utils/format'
 
 const Card = ({ title, children, action }) => (
-  <section className="neo rounded-3xl p-5 sm:p-7">
+  <section className="flat rounded-3xl p-5 sm:p-7">
     {(title || action) && <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl">{title}</h2>{action}</div>}
     {children}
   </section>
@@ -276,7 +276,7 @@ export function ReturnRequest() {
             {photos.map((p, i) => (
               <div key={p.url} className="neo-sm relative size-24 overflow-hidden rounded-2xl">
                 <img src={p.url} alt={`Uploaded photo ${i + 1}: ${p.name}`} className="size-full object-cover" />
-                <button type="button" onClick={() => setPhotos((ps) => ps.filter((x) => x !== p))} aria-label={`Remove photo ${p.name}`} className="glass absolute right-1 top-1 grid size-7 place-items-center rounded-full"><X className="size-4" /></button>
+                <button type="button" onClick={() => setPhotos((ps) => ps.filter((x) => x !== p))} aria-label={`Remove photo ${p.name}`} className="neo-sm absolute right-1 top-1 grid size-7 place-items-center rounded-full"><X className="size-4" /></button>
               </div>
             ))}
             {photos.length < 4 && (

@@ -114,7 +114,7 @@ export default function Shop() {
 
         <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
           <aside className="hidden lg:block" aria-label="Filters">
-            <div className="neo sticky top-[calc(var(--header-h)+16px)] rounded-3xl p-6">
+            <div className="flat sticky top-[calc(var(--header-h)+16px)] rounded-3xl p-6">
               <Filters params={params} set={set} categories={categories} concerns={concerns} />
               {activeChips.length > 0 && <Button variant="ghost" size="sm" className="mt-4 w-full" onClick={clearAll}>Clear all filters</Button>}
             </div>

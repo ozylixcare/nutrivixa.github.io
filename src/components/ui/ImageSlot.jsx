@@ -35,7 +35,7 @@ export function ImageSlot({ image, ratio = 'square', priority = false, className
           <div className="absolute inset-0 opacity-60 [background:radial-gradient(circle_at_20%_20%,rgb(167_34_115/0.10),transparent_45%),radial-gradient(circle_at_80%_80%,rgb(100_132_57/0.14),transparent_50%)]" aria-hidden />
           <img src={asset(BRAND.mark)} alt="" aria-hidden className="relative w-1/3 max-w-[140px] opacity-25" loading="lazy" />
           {label !== false && (
-            <span className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/70 px-3 py-1 text-[11px] font-semibold text-plum-700 backdrop-blur">
+            <span className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/70 px-3 py-1 text-[11px] font-semibold text-plum-700 ">
               <ImageIcon className="size-3.5" aria-hidden /> {label || 'Image coming soon'}
             </span>
           )}

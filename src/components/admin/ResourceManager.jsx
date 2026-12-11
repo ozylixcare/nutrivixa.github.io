@@ -82,7 +82,7 @@ export function ResourceManager({ config }) {
       ) : filtered.length === 0 ? (
         <EmptyState title={`No ${config.title.toLowerCase()} yet`}>{q ? 'Nothing matches your search.' : `Add your first ${config.singular.toLowerCase()}.`}</EmptyState>
       ) : (
-        <div className="neo overflow-x-auto rounded-3xl">
+        <div className="flat overflow-x-auto rounded-3xl">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="text-plum-800">
               <tr>

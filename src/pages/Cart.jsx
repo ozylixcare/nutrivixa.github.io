@@ -15,7 +15,7 @@ export function OrderSummary({ summary, coupon, children, title = 'Order summary
     </div>
   )
   return (
-    <section className="neo rounded-3xl p-6" aria-labelledby="sum-h">
+    <section className="flat rounded-3xl p-6" aria-labelledby="sum-h">
       <h2 id="sum-h" className="text-2xl">{title}</h2>
       <dl className="mt-5 space-y-3">
         <Row label="Items (before savings)" value={formatMoney(summary.mrpTotal ?? summary.subtotal + (summary.tierSavings || 0))} />

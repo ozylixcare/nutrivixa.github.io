@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="mt-16 pb-[calc(var(--bottom-nav-h)+24px)] lg:pb-0">
       <div className="container-x">
-        <div className="neo grid gap-10 rounded-[2rem] px-6 py-10 sm:px-10 lg:grid-cols-[1.3fr_2fr]">
+        <div className="flat grid gap-10 rounded-[2rem] px-6 py-10 sm:px-10 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Logo className="h-14 sm:h-16" />
             <p className="mt-4 max-w-xs text-sm text-ink-soft">{BRAND.tagline}.</p>

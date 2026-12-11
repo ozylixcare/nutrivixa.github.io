@@ -25,22 +25,22 @@ export default function About() {
 
       <section className="container-x grid items-center gap-10 lg:grid-cols-2">
         <ImageSlot image={{ src: '', alt: 'Founder or team photo — to be added' }} ratio="landscape" label="Team photo — add in admin" />
-        <div className="neo rounded-3xl p-6 sm:p-8">
+        <div className="flat rounded-3xl p-6 sm:p-8">
           <h2 className="text-3xl">Brand story</h2>
           <p className="mt-4 text-ink-soft"><Text>{a.story}</Text></p>
         </div>
       </section>
 
       <section className="section container-x grid gap-6 md:grid-cols-2">
-        <div className="neo rounded-3xl p-6 sm:p-8"><Eye className="size-8 text-berry-600" aria-hidden /><h2 className="mt-4 text-2xl">Vision</h2><p className="mt-2 text-ink-soft"><Text>{a.vision}</Text></p></div>
-        <div className="neo rounded-3xl p-6 sm:p-8"><Target className="size-8 text-leaf-600" aria-hidden /><h2 className="mt-4 text-2xl">Mission</h2><p className="mt-2 text-ink-soft"><Text>{a.mission}</Text></p></div>
+        <div className="flat rounded-3xl p-6 sm:p-8"><Eye className="size-8 text-berry-600" aria-hidden /><h2 className="mt-4 text-2xl">Vision</h2><p className="mt-2 text-ink-soft"><Text>{a.vision}</Text></p></div>
+        <div className="flat rounded-3xl p-6 sm:p-8"><Target className="size-8 text-leaf-600" aria-hidden /><h2 className="mt-4 text-2xl">Mission</h2><p className="mt-2 text-ink-soft"><Text>{a.mission}</Text></p></div>
       </section>
 
       <section className="section container-x">
         <SectionHeading eyebrow="Values" title="What guides us" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {a.values.map((v) => (
-            <div key={v.title} className="neo rounded-3xl p-6"><HeartHandshake className="size-7 text-berry-600" aria-hidden /><h3 className="mt-3 text-xl">{v.title}</h3><p className="mt-2 text-sm text-ink-soft"><Text>{v.text}</Text></p></div>
+            <div key={v.title} className="flat rounded-3xl p-6"><HeartHandshake className="size-7 text-berry-600" aria-hidden /><h3 className="mt-3 text-xl">{v.title}</h3><p className="mt-2 text-sm text-ink-soft"><Text>{v.text}</Text></p></div>
           ))}
         </div>
       </section>
@@ -51,7 +51,7 @@ export default function About() {
           {a.process.map((p, i) => {
             const I = PROCESS_ICONS[i % PROCESS_ICONS.length]
             return (
-              <li key={p.title} className="neo relative rounded-3xl p-6">
+              <li key={p.title} className="flat relative rounded-3xl p-6">
                 <span className="absolute right-5 top-5 font-display text-4xl font-bold text-plum-100" aria-hidden>{i + 1}</span>
                 <I className="size-7 text-leaf-600" aria-hidden /><h3 className="mt-3 text-xl">{p.title}</h3><p className="mt-2 text-sm text-ink-soft"><Text>{p.text}</Text></p>
               </li>
@@ -61,7 +61,7 @@ export default function About() {
       </section>
 
       <section className="section container-x grid gap-6 lg:grid-cols-2">
-        <div className="neo rounded-3xl p-6 sm:p-8">
+        <div className="flat rounded-3xl p-6 sm:p-8">
           <h2 className="text-2xl">Quality standards</h2>
           <p className="mt-3 text-ink-soft"><Text>{a.quality}</Text></p>
           <h3 className="mt-8 text-xl">Certifications</h3>
@@ -71,7 +71,7 @@ export default function About() {
             ))}
           </ul>
         </div>
-        <div className="neo rounded-3xl p-6 sm:p-8">
+        <div className="flat rounded-3xl p-6 sm:p-8">
           <h2 className="text-2xl">Company details</h2>
           <dl className="mt-4 divide-y divide-line text-sm">
             {a.company.map((c) => (
@@ -83,7 +83,7 @@ export default function About() {
 
       <section className="section container-x" aria-labelledby="loc-h">
         <h2 id="loc-h" className="mb-6 text-3xl">Find us</h2>
-        <div className="neo grid gap-6 overflow-hidden rounded-3xl p-3 lg:grid-cols-[1fr_2fr]">
+        <div className="flat grid gap-6 overflow-hidden rounded-3xl p-3 lg:grid-cols-[1fr_2fr]">
           <div className="p-5">
             <MapPin className="size-7 text-berry-600" aria-hidden />
             <p className="mt-3 text-ink-soft"><Text>{settings.address}</Text></p>

@@ -7,7 +7,7 @@ import { cx } from '@/utils/format'
 export function PageLoader({ label = 'Loading', className }) {
   return (
     <div role="status" aria-live="polite" className={cx('flex min-h-[50vh] flex-col items-center justify-center gap-4', className)}>
-      <div className="neo-lg relative grid size-24 place-items-center rounded-full">
+      <div className="flat relative grid size-24 place-items-center rounded-full">
         <span className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-berry-500 [animation-duration:1.4s]" aria-hidden />
         <LogoMark className="size-14 motion-safe:animate-pulse" />
       </div>
@@ -27,7 +27,7 @@ export function Skeleton({ className }) {
 
 export function EmptyState({ icon: Icon = PackageOpen, title, children, action, as: H = 'h2' }) {
   return (
-    <div className="neo mx-auto flex max-w-lg flex-col items-center rounded-3xl px-6 py-12 text-center">
+    <div className="flat mx-auto flex max-w-lg flex-col items-center rounded-3xl px-6 py-12 text-center">
       <div className="neo-in mb-5 grid size-20 place-items-center rounded-full text-berry-600">
         <Icon className="size-9" aria-hidden />
       </div>
@@ -40,7 +40,7 @@ export function EmptyState({ icon: Icon = PackageOpen, title, children, action, 
 
 export function ErrorState({ error, onRetry, title = 'Something went wrong' }) {
   return (
-    <div role="alert" className="neo mx-auto flex max-w-lg flex-col items-center rounded-3xl px-6 py-12 text-center">
+    <div role="alert" className="flat mx-auto flex max-w-lg flex-col items-center rounded-3xl px-6 py-12 text-center">
       <div className="neo-in mb-5 grid size-20 place-items-center rounded-full text-red-700">
         <AlertTriangle className="size-9" aria-hidden />
       </div>

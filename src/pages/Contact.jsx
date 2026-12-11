@@ -48,7 +48,7 @@ export default function Contact() {
           {number && <Button href={`https://wa.me/${number}`} target="_blank" rel="noopener noreferrer" variant="leaf" className="w-full"><MessageCircle className="size-5" /> Chat on WhatsApp</Button>}
           <p className="text-xs text-ink-soft">For medical questions, please speak to your doctor. Our team can help with product and order questions only.</p>
         </div>
-        <section className="neo rounded-3xl p-6 sm:p-8" aria-labelledby="cf-h">
+        <section className="flat rounded-3xl p-6 sm:p-8" aria-labelledby="cf-h">
           <h2 id="cf-h" className="text-2xl">Send us a message</h2>
           {state.done ? (
             <div className="mt-6"><FormAlert type="success">Thank you, {v.name.split(' ')[0]}! We have received your message and will reply by email. (Phase 1 demo: messages are stored in this browser only.)</FormAlert></div>

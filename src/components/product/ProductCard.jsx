@@ -27,7 +27,7 @@ export function ProductCard({ product, className }) {
   }
 
   return (
-    <article className={cx('group neo relative flex flex-col rounded-3xl p-3 transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-neo-lg)]', className)}>
+    <article className={cx('group flat relative flex flex-col rounded-3xl p-3 transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-flat)]', className)}>
       <div className="relative">
         <Link to={`/product/${product.slug}`} tabIndex={-1} aria-hidden>
           <ImageSlot image={product.images?.[0]} ratio="square" rounded="rounded-2xl" label={false} />
@@ -42,7 +42,7 @@ export function ProductCard({ product, className }) {
           onClick={onWish}
           aria-pressed={saved}
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-          className="glass absolute right-2 top-2 z-10 grid size-9 place-items-center rounded-full text-berry-600 transition hover:scale-105"
+          className="neo-sm absolute right-2 top-2 z-10 grid size-9 place-items-center rounded-full text-berry-600 transition hover:scale-105"
         >
           <Heart className="size-4" fill={saved ? 'currentColor' : 'none'} />
         </button>
@@ -80,7 +80,7 @@ export function ProductCard({ product, className }) {
 
 export function ProductCardSkeleton() {
   return (
-    <div className="neo rounded-3xl p-3">
+    <div className="flat rounded-3xl p-3">
       <Skeleton className="aspect-square" />
       <Skeleton className="mt-3 h-4 w-3/4" />
       <Skeleton className="mt-2 h-3 w-full" />

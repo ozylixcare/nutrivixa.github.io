@@ -31,7 +31,7 @@ export function HeroSlider({ banners, loading }) {
   return (
     <section aria-roledescription="carousel" aria-label="Promotions" className="container-x pt-4">
       <div
-        className="neo-lg relative overflow-hidden rounded-[2rem]"
+        className="flat relative overflow-hidden rounded-[2rem]"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
@@ -56,7 +56,7 @@ export function HeroSlider({ banners, loading }) {
             >
               <ImageSlot image={b.image} ratio="banner" rounded="rounded-none" priority={i === 0} label="Banner image — add in admin" />
               <div className="absolute inset-0 flex items-end p-4 sm:items-center sm:p-10 lg:p-16">
-                <div className="glass max-w-lg rounded-3xl p-6 sm:p-8" style={{ background: 'rgb(255 255 255 / 0.72)' }}>
+                <div className="flat max-w-lg rounded-3xl p-6 shadow-[var(--shadow-glass)] sm:p-8">
                   {b.eyebrow && <p className="eyebrow">{b.eyebrow}</p>}
                   {i === 0 ? (
                     <h1 className="mt-2 text-3xl leading-tight sm:text-5xl">{b.title}</h1>
@@ -78,14 +78,14 @@ export function HeroSlider({ banners, loading }) {
         {count > 1 && (
           <div className="absolute right-4 top-4 flex gap-2 sm:right-6 sm:top-6">
             {!reduced && (
-              <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} className="glass grid size-10 place-items-center rounded-full text-plum-800">
+              <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} className="neo-sm grid size-10 place-items-center rounded-full text-plum-800">
                 {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
               </button>
             )}
-            <button type="button" onClick={() => go(index - 1)} aria-label="Previous slide" className="glass grid size-10 place-items-center rounded-full text-plum-800">
+            <button type="button" onClick={() => go(index - 1)} aria-label="Previous slide" className="neo-sm grid size-10 place-items-center rounded-full text-plum-800">
               <ChevronLeft className="size-5" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Next slide" className="glass grid size-10 place-items-center rounded-full text-plum-800">
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next slide" className="neo-sm grid size-10 place-items-center rounded-full text-plum-800">
               <ChevronRight className="size-5" />
             </button>
           </div>

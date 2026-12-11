@@ -21,18 +21,18 @@ export default function OrderConfirmation() {
     <>
       <Seo title="Order confirmed" noindex />
       <div className="container-x max-w-3xl py-10">
-        <div className="neo-lg rounded-[2rem] p-6 text-center sm:p-10">
+        <div className="flat rounded-[2rem] p-6 text-center sm:p-10">
           <CheckCircle2 className="mx-auto size-16 text-leaf-600" aria-hidden />
           <h1 className="mt-4 text-3xl sm:text-4xl">Thank you, {order.contact?.name?.split(' ')[0]}!</h1>
           <p className="mt-2 text-ink-soft">Your order <strong className="text-plum-900">#{order.number}</strong> has been placed. A confirmation will be sent to {order.contact?.email}.</p>
           <p className="mt-1 text-xs text-ink-soft">(Phase 1 demo: no email is sent and no payment was taken.)</p>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <section className="neo rounded-3xl p-6">
+          <section className="flat rounded-3xl p-6">
             <h2 className="text-xl">Order status</h2>
             <div className="mt-4"><Timeline history={order.timeline} status={order.status} /></div>
           </section>
-          <section className="neo rounded-3xl p-6">
+          <section className="flat rounded-3xl p-6">
             <h2 className="text-xl">Summary</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {order.items.map((i) => (

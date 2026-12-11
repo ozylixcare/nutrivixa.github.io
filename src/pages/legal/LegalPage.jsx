@@ -16,7 +16,7 @@ export default function LegalPage({ docKey }) {
           <FileWarning className="size-5 shrink-0" aria-hidden />
           <p><strong>DRAFT — not yet approved.</strong> This page is an outline for layout purposes. The final text will be provided and approved by Nutrivixa before launch. Items in [brackets] are still to be confirmed.</p>
         </div>
-        <div className="neo prose-nv rounded-3xl p-6 sm:p-10">
+        <div className="flat prose-nv rounded-3xl p-6 sm:p-10">
           <p className="text-sm">Last updated: [date of approval]</p>
           {doc.sections.map((s) => (
             <section key={s.h}>

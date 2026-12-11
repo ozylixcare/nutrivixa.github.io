@@ -21,7 +21,7 @@ export default function Faq() {
             <Accordion items={data.filter((f) => f.category === g)} />
           </section>
         ))}
-        <div className="neo rounded-3xl p-6 text-center">
+        <div className="flat rounded-3xl p-6 text-center">
           <p className="font-semibold text-plum-900">Still have a question?</p>
           <Button to="/contact" className="mt-4">Contact us</Button>
         </div>

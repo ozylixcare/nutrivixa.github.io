@@ -9,7 +9,7 @@ import { formatDate } from '@/utils/format'
 export function RatingBreakdown({ summary }) {
   const max = Math.max(1, ...summary.breakdown.map((b) => b.count))
   return (
-    <div className="neo rounded-3xl p-6">
+    <div className="flat rounded-3xl p-6">
       <div className="flex items-end gap-3">
         <span className="font-display text-5xl font-bold text-plum-900">{summary.average.toFixed(1)}</span>
         <div className="pb-1">

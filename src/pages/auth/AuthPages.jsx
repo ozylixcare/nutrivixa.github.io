@@ -9,7 +9,7 @@ import { rules, validate } from '@/utils/validation'
 function AuthShell({ title, intro, children, footer }) {
   return (
     <div className="container-x flex justify-center py-10 sm:py-16">
-      <div className="neo-lg w-full max-w-md rounded-[2rem] p-6 sm:p-10">
+      <div className="flat w-full max-w-md rounded-[2rem] p-6 sm:p-10">
         <div className="mb-6 flex justify-center"><Logo className="h-14" /></div>
         <h1 className="text-center text-3xl">{title}</h1>
         {intro && <p className="mt-2 text-center text-sm text-ink-soft">{intro}</p>}

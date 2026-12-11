@@ -25,7 +25,7 @@ function StockStatus({ stock }) {
 
 function InfoBlock({ icon: Icon, title, children }) {
   return (
-    <section className="neo rounded-3xl p-6">
+    <section className="flat rounded-3xl p-6">
       <h3 className="flex items-center gap-2 text-xl"><Icon className="size-5 text-berry-600" aria-hidden />{title}</h3>
       <div className="mt-3 text-sm text-ink-soft">{children}</div>
     </section>
@@ -160,7 +160,7 @@ export default function ProductDetail() {
           </div>
 
           {/* Price */}
-          <div className="neo mt-6 rounded-3xl p-5">
+          <div className="flat mt-6 rounded-3xl p-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-3xl font-extrabold text-plum-900">{formatMoney(pricing.unit)}</span>
               <span className="text-sm text-ink-soft">per unit</span>
@@ -242,7 +242,7 @@ export default function ProductDetail() {
 
       {/* Details */}
       <section className="container-x space-y-6 py-8" aria-label="Product details">
-        <section className="neo overflow-hidden rounded-3xl" aria-labelledby="ingr-h">
+        <section className="flat overflow-hidden rounded-3xl" aria-labelledby="ingr-h">
           <h2 id="ingr-h" className="px-6 pt-6 text-2xl">Ingredients</h2>
           <p className="px-6 pt-1 text-sm text-ink-soft">Amounts per serving. {product.isSample && <PlaceholderChip>Amounts to be confirmed</PlaceholderChip>}</p>
           <div className="overflow-x-auto p-4 sm:p-6">
@@ -305,7 +305,7 @@ export default function ProductDetail() {
       {/* Sticky add-to-cart on mobile, above the bottom navigation */}
       {isMobile && (
         <div className="fixed inset-x-0 z-[41] px-3 lg:hidden" style={{ bottom: 'calc(var(--bottom-nav-h) + env(safe-area-inset-bottom))' }}>
-          <div className="glass mx-auto flex max-w-md items-center gap-3 rounded-[22px] p-2 pl-4" style={{ background: 'rgb(255 255 255 / 0.8)' }}>
+          <div className="flat shadow-[var(--shadow-glass)] mx-auto flex max-w-md items-center gap-3 rounded-[22px] p-2 pl-4">
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs text-ink-soft">{qty} × {variant?.label}</p>
               <p className="font-extrabold text-plum-900">{formatMoney(pricing.total)}</p>

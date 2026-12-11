@@ -49,7 +49,7 @@ function NavList({ onNavigate }) {
   )
 }
 
-/** Admin shell: sidebar on desktop, glass drawer on mobile. */
+/** Admin shell: sidebar on desktop, drawer on mobile. */
 export default function AdminLayout() {
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
@@ -61,7 +61,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[260px_1fr]">
       <Seo title="Admin" noindex />
-      <aside className="neo sticky top-0 hidden h-dvh flex-col overflow-y-auto rounded-r-[2rem] p-4 lg:flex">
+      <aside className="flat sticky top-0 hidden h-dvh flex-col overflow-y-auto rounded-r-[2rem] p-4 lg:flex">
         <Logo className="h-12" />
         <p className="mt-1 px-1 text-xs font-bold uppercase tracking-widest text-berry-600">Admin panel</p>
         <nav aria-label="Admin" className="mt-4 flex-1"><NavList /></nav>
@@ -71,7 +71,7 @@ export default function AdminLayout() {
         </div>
       </aside>
       <div className="min-w-0">
-        <header className="glass sticky top-0 z-30 flex items-center gap-3 px-4 py-3 lg:hidden">
+        <header className="flat shadow-[var(--shadow-glass)] sticky top-0 z-30 flex items-center gap-3 px-4 py-3 lg:hidden">
           <button type="button" onClick={() => setOpen(true)} aria-label="Open admin menu" className="neo-sm grid size-10 place-items-center rounded-full text-plum-800"><Menu className="size-5" /></button>
           <Logo className="h-9" />
           <span className="text-xs font-bold uppercase tracking-widest text-berry-600">Admin</span>

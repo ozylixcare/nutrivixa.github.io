@@ -27,7 +27,7 @@ export function ChatWidget() {
   return (
     <div className="float-bottom fixed right-4 z-[45] flex flex-col items-end gap-3 sm:right-6">
       {open && (
-        <section id="chat-panel" aria-label="Chat with Nutrivixa" className="glass w-[min(calc(100vw-2rem),340px)] animate-pop overflow-hidden rounded-3xl" style={{ background: 'rgb(251 247 250 / 0.88)' }}>
+        <section id="chat-panel" aria-label="Chat with Nutrivixa" className="flat shadow-[var(--shadow-glass)] w-[min(calc(100vw-2rem),340px)] animate-pop overflow-hidden rounded-3xl" style={{ background: 'rgb(251 247 250 / 0.88)' }}>
           <header className="flex items-center gap-3 bg-gradient-to-br from-plum-700 to-plum-900 px-4 py-3 text-white">
             <span className="grid size-10 place-items-center rounded-full bg-white/95"><LogoMark className="size-8" /></span>
             <div className="flex-1">

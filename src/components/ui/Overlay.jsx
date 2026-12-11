@@ -36,7 +36,7 @@ function useOverlay(open, onClose, panelRef) {
   }, [open, onClose, panelRef])
 }
 
-/** Centered glass dialog. */
+/** Centered dialog. */
 export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
   const ref = useRef(null)
   useOverlay(open, onClose, ref)
@@ -50,7 +50,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={cx('glass relative max-h-[92dvh] w-full animate-pop overflow-y-auto rounded-t-3xl p-6 sm:rounded-3xl', size === 'lg' ? 'sm:max-w-3xl' : size === 'sm' ? 'sm:max-w-sm' : 'sm:max-w-lg')}
+        className={cx('flat shadow-[var(--shadow-glass)] relative max-h-[92dvh] w-full animate-pop overflow-y-auto rounded-t-3xl p-6 sm:rounded-3xl', size === 'lg' ? 'sm:max-w-3xl' : size === 'sm' ? 'sm:max-w-sm' : 'sm:max-w-lg')}
         style={{ background: 'rgb(251 247 250 / 0.9)' }}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
@@ -67,7 +67,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }) {
   )
 }
 
-/** Side panel (glass) used for the mobile menu and filters. */
+/** Side panel used for the mobile menu and filters. */
 export function Drawer({ open, onClose, title, side = 'right', children, footer }) {
   const ref = useRef(null)
   useOverlay(open, onClose, ref)
@@ -81,7 +81,7 @@ export function Drawer({ open, onClose, title, side = 'right', children, footer 
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={cx('glass absolute top-0 flex h-full w-[min(88vw,380px)] flex-col', side === 'right' ? 'right-0 rounded-l-3xl' : 'left-0 rounded-r-3xl')}
+        className={cx('flat shadow-[var(--shadow-glass)] absolute top-0 flex h-full w-[min(88vw,380px)] flex-col', side === 'right' ? 'right-0 rounded-l-3xl' : 'left-0 rounded-r-3xl')}
         style={{ background: 'rgb(251 247 250 / 0.86)', animation: 'fade-in .25s ease-out both' }}
       >
         <div className="flex items-center justify-between border-b border-white/60 px-5 py-4">

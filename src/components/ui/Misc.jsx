@@ -95,7 +95,7 @@ export function Accordion({ items, className }) {
   return (
     <div className={cx('space-y-3', className)}>
       {items.map((it, i) => (
-        <details key={it.id || i} className="group neo-sm rounded-2xl open:shadow-[var(--shadow-neo)]">
+        <details key={it.id || i} className="group neo-sm rounded-2xl open:shadow-[var(--shadow-flat)]">
           <summary className="flex list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-plum-800 [&::-webkit-details-marker]:hidden">
             <span>{it.q || it.title}</span>
             <ChevronDown className="size-5 shrink-0 text-berry-600 transition group-open:rotate-180" aria-hidden />

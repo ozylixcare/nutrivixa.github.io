@@ -37,6 +37,11 @@
   .neo-lg { background: var(--color-surface); box-shadow: var(--shadow-neo-lg); }
   .neo-in { background: var(--color-surface-sunken); box-shadow: var(--shadow-neo-in); }
 
+  /* Flat surface: content cards and panels (about half of the UI). */
+  .flat { background: #fff; border: 1px solid rgb(90 12 60 / 0.09); }
+  .flat-tint { background: var(--color-surface-raised); border: 1px solid rgb(90 12 60 / 0.07); }
+
+  /* Glass is kept for the floating chrome only: sticky header and bottom bar. */
   .glass {
     background: rgb(255 255 255 / 0.62);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);

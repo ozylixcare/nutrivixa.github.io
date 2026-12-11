@@ -7,7 +7,7 @@ import { FOOTER_NAV } from './nav'
 import { useAsync } from '@/hooks/useAsync'
 import { catalogService } from '@/services'
 
-/** Full-site menu in a glass drawer, opened from the bottom bar. */
+/** Full-site menu in a drawer, opened from the bottom bar. */
 export function MobileMenu({ open, onClose }) {
   const { user, logout } = useAuth()
   const wishlist = useWishlist()

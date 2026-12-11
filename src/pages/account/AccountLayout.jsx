@@ -35,7 +35,7 @@ export default function AccountLayout() {
         </div>
         <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
           <nav aria-label="Account" className="no-scrollbar -mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
-            <ul className="flex gap-2 lg:neo lg:flex-col lg:rounded-3xl lg:p-3">
+            <ul className="flex gap-2 lg:flat lg:flex-col lg:rounded-3xl lg:p-3">
               {LINKS.map((l) => (
                 <li key={l.to} className="shrink-0">
                   <NavLink to={l.to} end={l.end} className={({ isActive }) => cx('flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold transition', isActive ? 'neo-in text-berry-700' : 'neo-sm text-plum-800 hover:text-berry-700 lg:shadow-none')}>

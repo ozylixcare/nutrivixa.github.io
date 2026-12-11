@@ -35,7 +35,7 @@ export default function AdminLogin() {
   return (
     <div className="grid min-h-dvh place-items-center p-4">
       <Seo title="Admin login" noindex />
-      <div className="neo-lg w-full max-w-sm rounded-[2rem] p-8">
+      <div className="flat w-full max-w-sm rounded-[2rem] p-8">
         <div className="flex justify-center"><Logo className="h-14" linked={false} /></div>
         <h1 className="mt-6 flex items-center justify-center gap-2 text-2xl"><ShieldCheck className="size-6 text-berry-600" aria-hidden /> Admin login</h1>
         <form onSubmit={submit} noValidate className="mt-6 space-y-4">

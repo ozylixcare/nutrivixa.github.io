@@ -12,7 +12,7 @@ import { formatMoney, cx } from '@/utils/format'
 
 function Step({ n, title, children, done }) {
   return (
-    <section className="neo rounded-3xl p-5 sm:p-6" aria-labelledby={`step-${n}`}>
+    <section className="flat rounded-3xl p-5 sm:p-6" aria-labelledby={`step-${n}`}>
       <h2 id={`step-${n}`} className="mb-5 flex items-center gap-3 text-xl sm:text-2xl">
         <span className={cx('grid size-9 shrink-0 place-items-center rounded-full font-sans text-sm font-bold', done ? 'bg-leaf-600 text-white' : 'neo-in text-plum-800')}>{n}</span>
         {title}

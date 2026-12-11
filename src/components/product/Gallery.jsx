@@ -23,7 +23,7 @@ export function Gallery({ images = [], name }) {
 
   return (
     <div className="lg:sticky lg:top-[calc(var(--header-h)+16px)]">
-      <div className="neo-lg overflow-hidden rounded-[2rem] p-2">
+      <div className="flat overflow-hidden rounded-[2rem] p-2">
         <div ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[1.6rem]" aria-label={`${name} images`} tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'ArrowRight') show(Math.min(list.length - 1, active + 1))

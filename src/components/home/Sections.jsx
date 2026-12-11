@@ -24,7 +24,7 @@ export function ShopByConcern({ concerns }) {
           const Icon = concernIcon(c.icon)
           return (
             <Reveal key={c.id} delay={i * 60}>
-              <Link to={`/shop?concern=${c.slug}`} className="group neo flex h-full flex-col items-center rounded-3xl p-5 text-center transition hover:-translate-y-1 hover:shadow-[var(--shadow-neo-lg)]">
+              <Link to={`/shop?concern=${c.slug}`} className="group flat flex h-full flex-col items-center rounded-3xl p-5 text-center transition hover:-translate-y-1 hover:shadow-[var(--shadow-flat)]">
                 <span className="neo-in grid size-16 place-items-center rounded-full text-berry-600 transition group-hover:text-leaf-600">
                   <Icon className="size-7" aria-hidden />
                 </span>
@@ -46,7 +46,7 @@ export function ProductSpotlight({ product }) {
   return (
     <section className="section" aria-labelledby="spot-h">
       <div className="container-x">
-        <div className="neo-lg grid items-center gap-8 overflow-hidden rounded-[2rem] p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-12">
+        <div className="flat grid items-center gap-8 overflow-hidden rounded-[2rem] p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-12">
           <Reveal>
             <ImageSlot image={product.images?.[0]} ratio="square" label="Product image — add in admin" />
           </Reveal>
@@ -110,7 +110,7 @@ export function Benefits() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {BENEFITS.map((b, i) => (
           <Reveal key={b.title} delay={i * 80}>
-            <div className="neo h-full rounded-3xl p-6">
+            <div className="flat h-full rounded-3xl p-6">
               <span className="neo-in grid size-14 place-items-center rounded-2xl text-berry-600"><b.icon className="size-6" aria-hidden /></span>
               <h3 className="mt-5 text-xl">{b.title}</h3>
               <p className="mt-2 text-sm text-ink-soft">{b.text}</p>
@@ -138,7 +138,7 @@ export function HowItWorks() {
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <Reveal key={s.title} delay={i * 100}>
-                <li className="h-full rounded-3xl bg-white/8 p-6 ring-1 ring-white/15 backdrop-blur">
+                <li className="h-full rounded-3xl bg-white/8 p-6 ring-1 ring-white/15">
                   <span className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-leaf-300 to-leaf-500 font-display text-xl font-bold text-plum-950">{i + 1}</span>
                   <h3 className="mt-4 text-xl text-white">{s.title}</h3>
                   <p className="mt-2 text-sm text-plum-100">{s.text}</p>
@@ -168,7 +168,7 @@ export function KeyIngredients() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         {INGREDIENTS.map((ing, i) => (
           <Reveal key={ing.name} delay={i * 60}>
-            <div className="neo h-full rounded-3xl p-5">
+            <div className="flat h-full rounded-3xl p-5">
               <ImageSlot image={{ src: '', alt: `${ing.name} ingredient image` }} ratio="card" rounded="rounded-2xl" label={false} />
               <h3 className="mt-4 text-lg">{ing.name}</h3>
               <p className="mt-1 text-sm text-ink-soft">{ing.text}</p>
@@ -221,7 +221,7 @@ export function ReviewsSection({ reviews }) {
       <SectionHeading eyebrow="Reviews" title={<span id="reviews-h">What customers say</span>} intro="Verified customer reviews will appear here after launch. The cards below are placeholders that show the layout." />
       <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
         {reviews.slice(0, 3).map((r) => (
-          <figure key={r.id} className="neo w-[80%] shrink-0 snap-start rounded-3xl p-6 sm:w-auto">
+          <figure key={r.id} className="flat w-[80%] shrink-0 snap-start rounded-3xl p-6 sm:w-auto">
             <div className="flex items-center justify-between"><Stars value={r.rating} /><PlaceholderChip>Placeholder</PlaceholderChip></div>
             <blockquote className="mt-4 text-sm text-ink-soft">“{r.body}”</blockquote>
             <figcaption className="mt-4 text-sm font-bold text-plum-800">{r.author}</figcaption>
@@ -235,7 +235,7 @@ export function ReviewsSection({ reviews }) {
 /* ---------- Articles ---------- */
 export function ArticleCard({ article }) {
   return (
-    <article className="group neo relative flex h-full flex-col rounded-3xl p-3 transition hover:-translate-y-1">
+    <article className="group flat relative flex h-full flex-col rounded-3xl p-3 transition hover:-translate-y-1">
       <ImageSlot image={article.image} ratio="card" rounded="rounded-2xl" label={false} />
       <div className="flex flex-1 flex-col p-3">
         <div className="flex items-center gap-2 text-xs text-ink-soft">
@@ -293,7 +293,7 @@ export function Newsletter() {
   }
   return (
     <section className="section container-x" aria-labelledby="nl-h">
-      <div className="neo-lg relative overflow-hidden rounded-[2rem] px-6 py-12 text-center sm:px-12">
+      <div className="flat relative overflow-hidden rounded-[2rem] px-6 py-12 text-center sm:px-12">
         <div className="pointer-events-none absolute -left-20 -top-20 size-64 rounded-full bg-berry-300/20 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 -right-10 size-64 rounded-full bg-leaf-300/25 blur-3xl" aria-hidden />
         <p className="eyebrow relative">Newsletter</p>

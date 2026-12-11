@@ -17,7 +17,7 @@ const H1 = ({ children, intro }) => (
   <div className="mb-6"><h1 className="text-3xl">{children}</h1>{intro && <p className="mt-1 text-sm text-ink-soft">{intro}</p>}</div>
 )
 const Table = ({ head, children, min = 640 }) => (
-  <div className="neo overflow-x-auto rounded-3xl">
+  <div className="flat overflow-x-auto rounded-3xl">
     <table className="w-full text-left text-sm" style={{ minWidth: min }}>
       <thead className="text-plum-800"><tr>{head.map((h) => <th key={h} scope="col" className="px-5 py-4 font-bold">{h}</th>)}</tr></thead>
       <tbody>{children}</tbody>
@@ -44,7 +44,7 @@ export function Dashboard() {
       <H1 intro="Numbers below come from the mock data in this browser.">Dashboard</H1>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {cards.map(([label, value, Icon, to]) => (
-          <Link key={label} to={to} className="neo rounded-3xl p-5 transition hover:-translate-y-0.5">
+          <Link key={label} to={to} className="flat rounded-3xl p-5 transition hover:-translate-y-0.5">
             <Icon className="size-6 text-berry-600" aria-hidden />
             <p className="mt-3 text-2xl font-extrabold text-plum-900">{value}</p>
             <p className="text-sm text-ink-soft">{label}</p>
@@ -249,7 +249,7 @@ export function AdminReturns() {
       {data.length === 0 ? <EmptyState icon={RotateCcw} title="No return requests" /> : (
         <div className="space-y-4">
           {[...data].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((r) => (
-            <article key={r.id} className="neo rounded-3xl p-5">
+            <article key={r.id} className="flat rounded-3xl p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-bold text-plum-900">{r.number} · order #{r.orderNumber}</p>
                 <StatusBadge status={r.status} />
@@ -310,7 +310,7 @@ export function AdminReviews() {
       {list.length === 0 ? <EmptyState icon={Star} title="Nothing here">No reviews with this status.</EmptyState> : (
         <ul className="space-y-3">
           {list.map((r) => (
-            <li key={r.id} className="neo rounded-3xl p-5">
+            <li key={r.id} className="flat rounded-3xl p-5">
               <div className="flex flex-wrap items-center gap-2"><Stars value={r.rating} /><strong className="text-plum-900">{r.title}</strong>{r.isPlaceholder && <PlaceholderChip />}<span className="text-xs text-ink-soft">on {name(r.productId)} · {r.author} · {formatDateTime(r.createdAt)}</span></div>
               <p className="mt-2 text-sm text-ink-soft">{r.body}</p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -359,7 +359,7 @@ export function AdminImages() {
       {data.length === 0 ? <EmptyState title="No images yet">Uploaded images appear here with editable alt text.</EmptyState> : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((m) => (
-            <li key={m.id} className="neo rounded-3xl p-3">
+            <li key={m.id} className="flat rounded-3xl p-3">
               <ImageSlot image={m} ratio="landscape" rounded="rounded-2xl" />
               <Input className="mt-3" label="Alt text" defaultValue={m.alt} onBlur={async (e) => { await adminService.update('media', m.id, { alt: e.target.value }); toast('Alt text saved') }} />
               <div className="mt-2 flex gap-2">
@@ -400,7 +400,7 @@ export function AdminPages() {
   return (
     <>
       <H1 intro="Text in [square brackets] shows a 'Placeholder' label on the site until you replace it. Legal pages are managed as drafts until you send the approved text.">Page content: About us</H1>
-      <div className="neo rounded-3xl p-5 sm:p-7">
+      <div className="flat rounded-3xl p-5 sm:p-7">
         <SchemaForm schema={aboutSchema} value={data} onChange={setData} />
         <div className="mt-6 flex gap-3"><Button onClick={save} loading={saving}>Save page</Button><Button to="/about" variant="ghost" target="_blank">Preview</Button></div>
       </div>
@@ -446,8 +446,8 @@ export function AdminSettings() {
     <>
       <H1 intro="Changes apply to the store immediately (in this browser for Phase 1).">Site settings</H1>
       <div className="space-y-6">
-        <div className="neo rounded-3xl p-5 sm:p-7"><SchemaForm schema={settingsSchema} value={settings} onChange={(s) => setData([s, delivery])} /></div>
-        <div className="neo rounded-3xl p-5 sm:p-7">
+        <div className="flat rounded-3xl p-5 sm:p-7"><SchemaForm schema={settingsSchema} value={settings} onChange={(s) => setData([s, delivery])} /></div>
+        <div className="flat rounded-3xl p-5 sm:p-7">
           <h2 className="text-lg">Delivery methods</h2>
           <div className="mt-4 space-y-4">
             {delivery.map((d, i) => (

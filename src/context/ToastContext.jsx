@@ -23,7 +23,7 @@ export function ToastProvider({ children }) {
         {toasts.map((t) => {
           const I = Icon[t.type] || Info
           return (
-            <div key={t.id} role="status" className="glass pointer-events-auto flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl px-4 py-3 text-sm text-ink">
+            <div key={t.id} role="status" className="flat shadow-[var(--shadow-glass)] pointer-events-auto flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl px-4 py-3 text-sm text-ink">
               <I className={t.type === 'error' ? 'size-5 shrink-0 text-red-600' : 'size-5 shrink-0 text-leaf-600'} aria-hidden />
               <span className="flex-1">{t.message}</span>
               {t.action}
