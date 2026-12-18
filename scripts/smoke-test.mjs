@@ -213,31 +213,28 @@ async function step(where, fn) {
 {
   const { ctx, page } = await newPage(VIEWPORTS.desktop)
   const destination = BASE + '/admin/'
-  const server = 'https://nutrivixa-backend.onrender.com'
-  let attempts = 0
-  await ctx.route('**/*', (route) => {
+  const external = []
+  await ctx.route('**/*', route => {
     const url = new URL(route.request().url())
-    if (url.origin === new URL(BASE).origin) return route.continue()
-    if (url.origin !== server) return route.abort()
-    if (url.pathname === '/api/admin/login') {
-      attempts++
-      return route.fulfill({ json: { pending_otp: true, nonce: 'test-only' } })
-    }
-    return route.fulfill({ json: { status: 'ok' } })
+    if (url.origin === new URL(BASE).origin && !url.pathname.includes('/api/')) return route.continue()
+    external.push(url.pathname)
+    return route.abort()
   })
   for (const path of ['/admin', '/admin/login', '/admin/orders?next=ignored#ignored', '/admin.html']) {
     await step('legacy bookmark ' + path, async () => {
       await page.goto(BASE + path, { waitUntil: 'commit' })
       await page.waitForURL(destination, { timeout: 5000 })
-      await page.locator('#loginUser').waitFor({ timeout: 5000 })
+      await page.getByText('Store overview').waitFor({ timeout: 5000 })
     })
   }
-  await step('admin sends sign-in to Render and waits for OTP', async () => {
-    await page.fill('#loginUser', 'test-only')
-    await page.fill('#loginPass', 'test-only')
-    await page.click('#loginSubmitBtn')
-    await page.locator('#loginOtp').waitFor({ timeout: 5000 })
-    if (attempts !== 1) throw new Error('Unexpected login count')
+  await step('admin demo saves locally without any server', async () => {
+    await page.getByText('Manage orders').click()
+    await page.getByText('NV-1086').click()
+    await page.locator('dialog select').nth(2).selectOption('Delivered')
+    await page.getByText('Save locally').click()
+    await page.reload()
+    await page.locator('tbody tr').first().getByText('Delivered').waitFor({ timeout: 5000 })
+    if (external.length) throw new Error('Unexpected requests: ' + external.join(', '))
   })
   await ctx.close()
 }
