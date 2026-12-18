@@ -1,0 +1,671 @@
+/* Shared backoffice layout. Palette and card preferences come from the existing workspace. */
+#app {
+  --admin-gap: clamp(12px, 1.5vw, 20px);
+  --admin-gutter: clamp(16px, 2.5vw, 40px);
+  --admin-section: clamp(18px, 2vw, 26px);
+}
+
+#app .main {
+  padding-inline: var(--admin-gutter) !important;
+}
+
+#app .page > :is(.page-hdr, .media-workspace-header) {
+  display: flex !important;
+  flex-flow: row wrap !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 12px var(--admin-gap) !important;
+  margin: 0 0 var(--admin-section) !important;
+}
+
+#app .page > :is(.page-hdr, .media-workspace-header) > :first-child {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+#app .page > .page-hdr .page-title,
+#app .media-workspace-header h1 {
+  margin: 0 !important;
+  color: var(--os-ink);
+  font-family: var(--os-font);
+  font-size: clamp(1.65rem, 2.7vw, 2.375rem) !important;
+  font-weight: 720 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.04em !important;
+  overflow-wrap: anywhere;
+}
+
+#app .page > .page-hdr .page-sub,
+#app .media-workspace-header p {
+  margin: 6px 0 0 !important;
+  color: var(--os-muted) !important;
+  font-size: .8125rem !important;
+  line-height: 1.55 !important;
+  max-width: 66ch;
+}
+
+#app .media-workspace-header .media-eyebrow {
+  display: none;
+}
+
+#app .page > .page-hdr .page-actions,
+#app .page .mkt-workspace-tabs,
+#app .media-page-switch {
+  display: flex !important;
+  flex-flow: row wrap !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: auto !important;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+
+#app .page > .page-hdr .page-actions > *,
+#app .page .mkt-workspace-tabs > *,
+#app .media-page-switch > * {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+#app .media-page-switch button {
+  font-size: .75rem;
+  min-height: 40px;
+}
+
+#app .media-page-switch button.active {
+  background: var(--os-ink);
+  color: var(--os-surface);
+}
+
+#app .page :is(.aw-toolbar, .dw-toolbar) {
+  margin-block-end: var(--admin-gap);
+}
+
+#app .page :is(.aw-tools, .dw-toolbar-actions) {
+  min-width: 0;
+}
+
+#app .page :is(.aw-tools, .dw-toolbar-actions) > * {
+  max-width: 100%;
+}
+
+#app .page .siteimg-managed-hdr {
+  margin: 0 0 var(--admin-gap) !important;
+}
+
+#app .page .siteimg-managed-hdr .page-title {
+  font-size: 1.125rem !important;
+  line-height: 1.3;
+}
+
+#app .media-workspace :is(.media-workspace-layout, .media-workspace-content) {
+  gap: var(--admin-gap);
+}
+
+#app .page .filter-bar {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+#app .page .filter-bar > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#app .page .mkt-workspace-tabs {
+  margin-bottom: var(--admin-gap);
+}
+
+#app .page .mkt-workspace-tabs .mkt-navbtn {
+  border-radius: 10px !important;
+  border: 1px solid var(--os-line) !important;
+  background: var(--os-surface) !important;
+  padding-inline: 12px !important;
+}
+
+#app .page .mkt-workspace-tabs .mkt-navbtn.mkt-active {
+  background: var(--os-ink) !important;
+  color: var(--os-surface) !important;
+  border-color: var(--os-ink) !important;
+}
+
+#app #page-products #prodStatsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 10px;
+  overflow: visible;
+}
+
+#app #page-products #prodStatsRow .stat-tick {
+  min-width: 0;
+  margin-inline: 0 !important;
+}
+
+#app #page-dashboard .dw-widget > #indiaMapWrap {
+  width: auto !important;
+  max-width: 100%;
+}
+
+#app .page :is(.nv-advanced-flow, .nv-flow) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+#app .page :is(.nv-advanced-flow-node, .nv-flow-node) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#app .page :is(.nv-advanced-flow-node, .nv-flow-node)::after {
+  display: none;
+}
+
+/* Keep the seven columns readable while retaining custom card sizes. */
+#app #page-calendar.cs-auto .cs-flex > :is(.calendar-month, .calendar-upcoming) {
+  grid-column: 1 / -1 !important;
+}
+
+body .admin-more-primary {
+  display: none;
+}
+
+body .admin-more-menu {
+  z-index: 1202;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  overscroll-behavior: contain;
+}
+body .admin-more-overlay {
+  z-index: 1201;
+}
+
+body .admin-more-menu .admin-more-btn {
+  min-width: 0;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+
+.prod-drawer-ftr {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--os-line, var(--border));
+  background: var(--os-surface, var(--surface));
+  z-index: 2;
+}
+
+.modal-overlay .modal-hdr,
+.modal-overlay .modal-ftr,
+.prod-drawer .prod-drawer-hdr {
+  gap: 8px;
+}
+
+.modal-overlay .modal-title,
+.prod-drawer .prod-drawer-hdr > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.modal-overlay .modal-ftr {
+  flex-wrap: wrap;
+}
+
+.modal-overlay .modal-close,
+.prod-drawer .modal-close {
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  #app .main {
+    padding-inline-start: max(var(--admin-gutter), env(safe-area-inset-left)) !important;
+    padding-inline-end: max(var(--admin-gutter), env(safe-area-inset-right)) !important;
+  }
+
+  #app .page > :is(.page-hdr, .media-workspace-header) > :first-child {
+    flex-basis: 100%;
+  }
+
+  #app .page > .page-hdr .page-actions,
+  #app .media-page-switch {
+    width: 100% !important;
+  }
+
+  #app .page > .page-hdr .page-actions > *,
+  #app .media-page-switch > * {
+    flex: 1 1 auto !important;
+  }
+
+  #app .page :is(.aw-toolbar, .dw-toolbar):has(.cs-layout-toggle):not(.cs-layout-expanded) {
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  #app .page .mkt-workspace-tabs .mkt-navbtn,
+  #app .media-page-switch button,
+  #app .hamburger-btn {
+    min-height: 44px !important;
+  }
+
+  #app .page .filter-bar > :is(input, select, label) {
+    flex: 1 1 min(100%, 9rem);
+  }
+
+  #app .media-workspace-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #app .media-category-sidebar {
+    position: static;
+  }
+
+  #app .media-category-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+
+  #app .media-category-list .media-category-number {
+    display: none;
+  }
+
+  .modal-overlay.open > .modal {
+    overscroll-behavior: contain;
+    max-height: calc(100dvh - max(10px, env(safe-area-inset-top))) !important;
+  }
+
+  .modal-overlay .modal-ftr {
+    padding-bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (max-width: 430px) {
+  #app #page-products #prodStatsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #app #page-products #prodStatsRow .stat-tick:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 600px) {
+  body .admin-more-menu {
+    bottom: 0 !important;
+    max-height: calc(100dvh - max(10px, env(safe-area-inset-top)));
+  }
+
+  body .admin-more-primary {
+    display: flex;
+  }
+}
+
+#app .store-editor-tabs {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  margin-bottom: var(--admin-gap);
+  overflow: visible;
+}
+
+#app .store-editor-tabs .btn {
+  flex: 0 1 auto !important;
+  white-space: normal;
+}
+
+#app .store-editor-tabs .btn[aria-pressed="true"] {
+  background: var(--os-ink) !important;
+  color: var(--os-surface) !important;
+  border-color: var(--os-ink) !important;
+}
+
+/* Settings uses wider forms than the general-purpose dashboard card layout. */
+#app #page-settings {
+  --settings-gap: 14px;
+}
+
+#app #page-settings .theme-picker > .palette-grid {
+  gap: 12px !important;
+}
+
+#app #page-settings .palette-grid .palette-opt {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 88px !important;
+  text-align: start;
+}
+
+#app #page-settings :is(.style-section-label, .palette-section-label) {
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 12px;
+  font-size: .875rem;
+}
+
+#app #page-settings :is(.style-section-label, .palette-section-label) small {
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
+#app #page-settings .bento-preferences {
+  margin-block-end: var(--settings-gap);
+}
+
+#app #page-settings .settings-description {
+  margin: 0;
+  color: var(--os-muted);
+  font-size: .8125rem;
+  line-height: 1.55;
+}
+
+#app #page-settings .settings-appearance .theme-picker {
+  margin-top: var(--settings-gap);
+}
+
+#app #page-settings .settings-grid {
+  margin-block-start: 0;
+}
+
+#app #page-settings .settings-grid > .card {
+  display: grid;
+  align-content: start;
+  gap: var(--settings-gap);
+}
+
+#app #page-settings .settings-grid > .card > :is(.card-hdr, .form-row) {
+  margin-block: 0 !important;
+}
+
+#app #page-settings .settings-grid .form-row {
+  align-items: end;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)) !important;
+}
+
+#app #page-settings .settings-grid .form-label {
+  font-size: .8125rem;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+#app #page-settings .settings-grid .toggle-wrap {
+  width: fit-content;
+  min-height: 34px;
+}
+
+#app #page-settings .settings-grid .toggle input:focus-visible + .toggle-slider {
+  outline: 2px solid var(--os-green);
+  outline-offset: 3px;
+}
+
+#app #page-settings .settings-grid .btn {
+  justify-self: start;
+}
+
+@container (min-width: 740px) {
+  #app #page-settings.cs-auto .settings-grid.cs-flex {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@container (min-width: 1040px) {
+  #app #page-settings .theme-picker > .palette-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  #app #page-settings .palette-grid .palette-opt {
+    grid-template-columns: minmax(0, 1fr) 24px !important;
+    gap: 8px !important;
+  }
+
+  #app #page-settings .palette-grid .palette-swatch {
+    grid-column: 1 / -1;
+    width: fit-content;
+  }
+}
+
+@media (max-width: 600px) {
+  #app #page-settings .bento-preference-row {
+    gap: 8px;
+  }
+
+  #app #page-settings .bento-choice button,
+  #app #page-settings .settings-grid .toggle-wrap {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 460px) {
+  #app #page-settings .settings-grid .form-row.col3 > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Keep Settings cards aligned across each row in Auto fit. */
+#app #page-settings.cs-auto .settings-grid.cs-masonry {
+  grid-auto-flow: row !important;
+  grid-auto-rows: auto !important;
+  gap: var(--admin-gap) !important;
+}
+
+#app #page-settings.cs-auto .settings-grid.cs-masonry > .cs-card {
+  grid-row: auto !important;
+  align-self: stretch !important;
+}
+
+@container (min-width: 740px) {
+  #app #page-settings.cs-auto .settings-grid.cs-masonry > .cs-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  #app #page-settings.cs-auto .settings-grid.cs-masonry > .settings-integrations-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #app #page-settings.cs-auto .settings-integrations-card > :is(.aw-controls, .cs-controls, .card-hdr) {
+    grid-column: 1 / -1;
+  }
+}
+
+#app #page-settings .settings-integration-fields {
+  display: grid;
+  align-content: start;
+  gap: var(--settings-gap);
+  min-width: 0;
+}
+
+/* The AI workspace keeps the composer and its results in one column. */
+#app #page-aiteam .aiteam-note {
+  margin: 0 0 var(--admin-gap);
+  color: var(--os-muted);
+  font-size: .8125rem;
+  line-height: 1.55;
+  max-width: 90ch;
+}
+
+#app #page-aiteam .aiteam-autopilot,
+#app #page-aiteam .aiteam-autopilot label,
+#app #page-aiteam .aiteam-pending-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#app #page-aiteam .aiteam-autopilot label {
+  font-size: .8125rem;
+}
+
+#app #page-aiteam .aiteam-pending-controls {
+  margin-top: 10px;
+}
+
+#app #page-aiteam .aiteam-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--admin-gap);
+  align-items: start;
+}
+
+#app #page-aiteam .aiteam-grid > * {
+  min-width: 0;
+}
+
+#app #page-aiteam .aiteam-grid .cs-masonry {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: auto !important;
+  gap: var(--admin-gap) !important;
+  margin: 0;
+}
+
+#app #page-aiteam .aiteam-grid .cs-masonry > .cs-card {
+  grid-row: auto !important;
+}
+
+#app #page-aiteam .aiteam-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+
+#app #page-aiteam .aiteam-compose + .aiteam-compose {
+  margin-top: 12px;
+}
+
+#app #page-aiteam .aiteam-compose > select {
+  grid-column: 1 / -1;
+}
+
+#app #page-aiteam .aiteam-compose .form-control {
+  min-width: 0;
+}
+
+#app #page-aiteam #aiteamSnapshot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px;
+  min-width: 0;
+}
+
+#app #page-aiteam #aiteamSnapshot > .kpi:last-child {
+  grid-column: auto;
+}
+
+#app #page-aiteam #aiteamSnapshot .kpi {
+  min-height: 98px;
+  padding: 12px !important;
+}
+
+#app #page-aiteam #aiteamSnapshot .kpi-val {
+  font-size: clamp(1rem, 2vw, 1.5rem) !important;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+#app #page-aiteam #aiteamSnapshot .aiteam-metric-detail .kpi-val {
+  font-size: .8125rem !important;
+}
+
+#app #page-aiteam #aiteamSnapshot .kpi-ico {
+  display: none;
+}
+
+#app #page-aiteam #aiteamRoster {
+  display: grid;
+  gap: 4px;
+}
+
+#app #page-aiteam .aiteam-roster-agent {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--os-ink);
+  font: inherit;
+  font-size: .8125rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+#app #page-aiteam .aiteam-roster-agent:hover {
+  background: var(--os-surface-2);
+  border-color: var(--os-line);
+}
+
+#app #page-aiteam .aiteam-roster-agent :is(strong, small) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+#app #page-aiteam .aiteam-roster-agent small {
+  color: var(--os-muted);
+}
+
+#app #page-aiteam #aiteamFeed {
+  max-height: 420px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+#app #page-aiteam #aiteamActions {
+  overflow-wrap: anywhere;
+}
+
+@container (min-width: 720px) {
+  #app #page-aiteam .aiteam-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(210px, .43fr);
+  }
+
+  #app #page-aiteam #aiteamSnapshot {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 440px) {
+  #app #page-aiteam .aiteam-compose {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: the floating AI button sat on top of card actions (Quick Edit,
+   delete, chart labels) at the end of each screen. A smaller button and room
+   at the bottom of every page let the last row scroll clear of it and of the
+   bottom navigation. */
+@media (max-width: 760px) {
+  #app .main { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important; }
+  #app :is(.gemini-fab, #geminiFab) {
+    width: 44px !important;
+    height: 44px !important;
+    opacity: .92;
+  }
+}
+
+/* ── Product and customer drawers slide on the compositor ───────────────
+   They used to animate `right`, which re-lays the page out every frame.
+   Same place, same timing feel, now a transform with the iOS sheet curve
+   (scripts/app-gestures.js lets a finger drag them shut on phones). */
+body .prod-drawer {
+  right: 0 !important;
+  transform: translate3d(calc(100% + 64px), 0, 0);
+  transition: transform .42s cubic-bezier(.32, .72, 0, 1);
+}
+body .prod-drawer.open { transform: none; }
+@media (prefers-reduced-motion: reduce) { body .prod-drawer { transition: none; } }
+body.admin-motion-reduced .prod-drawer { transition: none; }

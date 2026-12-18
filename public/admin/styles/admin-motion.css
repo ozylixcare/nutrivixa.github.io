@@ -1,0 +1,66 @@
+/* ══ ADMIN — APP MOTION LAYER ══════════════════════════════════════════
+   Pairs with scripts/app-motion.js. Motion only: transform, scale,
+   translate, opacity and shadow. No rule here sets a size, margin,
+   padding, display, grid, colour or font, so every admin screen keeps its
+   layout. Off under prefers-reduced-motion and the admin "Reduce motion"
+   preference (body.admin-motion-reduced). */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ── Glare that follows the mouse over a tilting KPI card ───────── */
+  body:not(.admin-motion-reduced) .nv-glare {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%),
+      rgba(255, 255, 255, .55), rgba(255, 255, 255, .12) 34%, transparent 62%);
+    mix-blend-mode: soft-light;
+    opacity: 0; transition: opacity .35s ease;
+  }
+  body:not(.admin-motion-reduced) .nv-glare.on { opacity: 1; }
+
+  /* ── Toasts flip down into place instead of sliding flat ─────────── */
+  body.admin-motion-ready:not(.admin-motion-reduced) #toastContainer { perspective: 700px; }
+  body.admin-motion-ready:not(.admin-motion-reduced) #toastContainer > .toast {
+    transform-origin: 50% 0;
+    animation: nv-admin-toast .55s cubic-bezier(.2, 1.25, .35, 1) both;
+  }
+
+  /* ── Backdrops fade in; the More sheet rises from the tab bar ───── */
+  body:not(.admin-motion-reduced) :is(.drawer-overlay, .admin-more-overlay).open {
+    animation: nv-admin-fade .22s cubic-bezier(.23, 1, .32, 1) both;
+  }
+  body:not(.admin-motion-reduced) .admin-more-menu.open {
+    animation: nv-admin-sheet .42s cubic-bezier(.32, .72, 0, 1) both;
+  }
+
+  /* ── Controls: never `transition: all` ───────────────────────────── */
+  /* `all` made every property (sizes included) animate on these. Only
+     paint-cheap properties move now, with a quick ease-out. */
+  body:not(.admin-motion-reduced) :is(.btn, .btn-login, .tb-btn, .notif-btn, .nav-item, .modal-close, .tab-btn,
+    .filter-chip, .media-tab, .view-btn, .prod-card, .em-chip, .em-fmt-btn, .em-cancel-btn, .em-dl-btn,
+    .ep-chip, .ep-fmt-btn, .ep-dl-btn, .btn-export, .img-slot, .theme-preview) {
+    transition: transform .16s cubic-bezier(.23, 1, .32, 1), translate .16s cubic-bezier(.23, 1, .32, 1),
+      scale .16s cubic-bezier(.23, 1, .32, 1), opacity .2s ease, box-shadow .2s ease,
+      background-color .2s ease, border-color .2s ease, color .2s ease, filter .2s ease;
+  }
+
+  /* Touch press feedback lives in scripts/app-motion.js (Web Animations on
+     `scale`), so it never replaces a control's own transition list. */
+
+  /* ── Mouse: rows and sidebar items respond under the pointer ────── */
+  @media (hover: hover) and (pointer: fine) {
+    body.admin-motion-ready:not(.admin-motion-reduced) #app tbody tr { transition: background-color .15s ease, box-shadow .25s ease; }
+    body.admin-motion-ready:not(.admin-motion-reduced) #app tbody tr:hover { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--os-green, #8E2333) 55%, transparent); }
+    body.admin-motion-ready:not(.admin-motion-reduced) #app :is(.mkt-kpi, .stat-tick) { transition: translate .23s cubic-bezier(.22, 1, .36, 1), box-shadow .23s ease; }
+    body.admin-motion-ready:not(.admin-motion-reduced) #app :is(.mkt-kpi, .stat-tick):hover { translate: 0 -3px; }
+  }
+}
+
+@keyframes nv-admin-toast {
+  0%   { opacity: 0; transform: rotateX(-70deg) translateY(-6px); }
+  60%  { opacity: 1; transform: rotateX(8deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes nv-admin-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nv-admin-sheet { from { opacity: 0; transform: translate3d(0, 36px, 0); } to { opacity: 1; transform: none; } }

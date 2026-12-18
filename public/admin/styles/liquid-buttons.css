@@ -1,0 +1,20 @@
+/* Shared liquid-glass surface. Button colours, sizing and handlers stay theme-owned. */
+.nv-glass-control{isolation:isolate;-webkit-tap-highlight-color:transparent}
+.nv-glass-control>.nv-button-glass{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 54%,rgba(255,255,255,.18));
+  background-size:160% 160%;background-position:0 0;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 1px 0 1px rgba(255,255,255,.3),inset 0 -1px 2px rgba(50,35,45,.18),0 2px 5px rgba(72,62,70,.08);
+  -webkit-backdrop-filter:blur(8px) saturate(1.18);backdrop-filter:blur(8px) saturate(1.18);
+  transition:background-position .35s ease,box-shadow .2s ease,opacity .2s ease;
+}
+.nv-glass-on-colour>.nv-button-glass{opacity:.38}
+@media(hover:hover) and (pointer:fine){
+  .nv-glass-control:not(:disabled):not([aria-disabled=true]):hover>.nv-button-glass{background-position:100% 100%;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),inset 0 -1px 2px rgba(50,35,45,.15),0 3px 9px rgba(72,62,70,.12)}
+}
+.nv-glass-control:not(:disabled):not([aria-disabled=true]):active>.nv-button-glass{background-position:50% 100%;box-shadow:inset 0 2px 5px rgba(50,35,45,.2),inset 0 -1px 1px rgba(255,255,255,.65)}
+.nv-glass-control:disabled>.nv-button-glass,.nv-glass-control[aria-disabled=true]>.nv-button-glass{opacity:.35}
+@supports not (backdrop-filter:blur(1px)){.nv-glass-control>.nv-button-glass{background-color:rgba(255,255,255,.06)}}
+@media(prefers-reduced-motion:reduce){.nv-glass-control>.nv-button-glass{transition:none}}
+@media(forced-colors:active){.nv-glass-control>.nv-button-glass{display:none}}
+
