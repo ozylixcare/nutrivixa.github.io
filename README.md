@@ -114,8 +114,7 @@ scripts/
 
 ### Store management
 
-The private Nutrivixa backend serves the only admin panel at `/admin/`.
-Old storefront bookmarks redirect to that panel. GitHub Pages publishes customer pages only.
+The only staff interface is in `public/admin/` and opens at https://ozylixcare.github.io/nutrivixa.github.io/admin/. Old storefront bookmarks redirect there. It calls https://nutrivixa-backend.onrender.com directly, independent of customer mock mode. Configure the backend ADMIN_ORIGIN for the exact hosting origin. All sites on the same origin share browser trust. Use a dedicated Nutrivixa origin for production.
 The storefront uses sample data until its API integration is configured. Changes in the backend do not update the sample catalogue.
 
 ### Images

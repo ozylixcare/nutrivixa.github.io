@@ -13,12 +13,12 @@ document.documentElement.classList.add('js')
 // React renders its own per page, so remove the static copies first.
 document.querySelectorAll('[data-static-seo]').forEach((el) => el.remove())
 
-// Old bookmarks open the one back office on its own origin. Never carry
+// Old bookmarks open the one back office in the storefront. Never carry
 // parameters, fragments or a return URL from a storefront link.
 const path = window.location.pathname
 const route = path.startsWith(env.basePath) ? path.slice(env.basePath.length) : ''
 if (/^admin(?:\.html)?(?:\/|$)/i.test(route)) {
-  window.location.replace('https://nutrivixa-backend.onrender.com/admin/')
+  window.location.replace(env.basePath + 'admin/')
 } else {
   createRoot(document.getElementById('root')).render(
     <StrictMode>

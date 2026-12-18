@@ -212,20 +212,33 @@ async function step(where, fn) {
 /* ---------- 3. Old back-office bookmarks ---------- */
 {
   const { ctx, page } = await newPage(VIEWPORTS.desktop)
-  const destination = 'https://nutrivixa-backend.onrender.com/admin/'
-  // Verify the destination without contacting a live service.
+  const destination = BASE + '/admin/'
+  const server = 'https://nutrivixa-backend.onrender.com'
+  let attempts = 0
   await ctx.route('**/*', (route) => {
-    if (new URL(route.request().url()).origin === new URL(BASE).origin) return route.continue()
-    if (route.request().url() === destination) return route.fulfill({ contentType: 'text/html', body: '<title>Redirect target</title>' })
-    return route.abort()
+    const url = new URL(route.request().url())
+    if (url.origin === new URL(BASE).origin) return route.continue()
+    if (url.origin !== server) return route.abort()
+    if (url.pathname === '/api/admin/login') {
+      attempts++
+      return route.fulfill({ json: { pending_otp: true, nonce: 'test-only' } })
+    }
+    return route.fulfill({ json: { status: 'ok' } })
   })
   for (const path of ['/admin', '/admin/login', '/admin/orders?next=ignored#ignored', '/admin.html']) {
     await step('legacy bookmark ' + path, async () => {
       await page.goto(BASE + path, { waitUntil: 'commit' })
       await page.waitForURL(destination, { timeout: 5000 })
-      if (page.url() !== destination) throw new Error('Unexpected redirect target')
+      await page.locator('#loginUser').waitFor({ timeout: 5000 })
     })
   }
+  await step('admin sends sign-in to Render and waits for OTP', async () => {
+    await page.fill('#loginUser', 'test-only')
+    await page.fill('#loginPass', 'test-only')
+    await page.click('#loginSubmitBtn')
+    await page.locator('#loginOtp').waitFor({ timeout: 5000 })
+    if (attempts !== 1) throw new Error('Unexpected login count')
+  })
   await ctx.close()
 }
 
