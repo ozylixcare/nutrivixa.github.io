@@ -45,8 +45,6 @@ const routes = [
   ...[
     '/cart', '/wishlist', '/checkout', '/login', '/register', '/forgot-password',
     '/account', '/account/addresses', '/account/orders', '/account/returns', '/account/returns/new', '/account/wishlist', '/account/delete',
-    '/admin', '/admin/login',
-    ...['products', 'categories', 'concerns', 'variants', 'price-tiers', 'inventory', 'orders', 'returns', 'customers', 'reviews', 'coupons', 'blog', 'banners', 'images', 'faq', 'pages', 'settings'].map((p) => `/admin/${p}`),
   ].map((r) => [r, `${BRAND}`, "Nutrivixa women's health store.", false]),
 ]
 

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { concernIcon } from '@/components/ui/concernIcons'
 import { ArrowRight, Check, Leaf, ListChecks, BadgePercent, BookOpenCheck, Truck, ShieldCheck, Heart, Sparkles, FlaskConical, Award, Clock, Smile } from 'lucide-react'
 
-/** Icons the admin can pick for homepage benefit cards. */
+/** Icons for homepage benefit cards. */
 export const BENEFIT_ICONS = { ListChecks, BadgePercent, BookOpenCheck, Truck, ShieldCheck, Heart, Sparkles, FlaskConical, Award, Clock, Smile, Leaf }
 const isPlaceholder = (s) => /\[[^\]]+\]/.test(s || '')
 import { Button, ImageSlot, SectionHeading, Stars, Price, Badge, Accordion, PlaceholderChip, Tabs, FormAlert } from '@/components/ui'
@@ -52,7 +52,7 @@ export function ProductSpotlight({ product }) {
       <div className="container-x">
         <div className="flat grid items-center gap-8 overflow-hidden rounded-[2rem] p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-12">
           <Reveal>
-            <ImageSlot image={product.images?.[0]} ratio="aspect-[4/3] lg:aspect-square" label="Product image — add in admin" />
+            <ImageSlot image={product.images?.[0]} ratio="aspect-[4/3] lg:aspect-square" label="Product image coming soon" />
           </Reveal>
           <Reveal delay={100}>
             <p className="eyebrow">Product spotlight</p>
@@ -189,7 +189,7 @@ export function WhyNutrivixa({ content = {} }) {
   return (
     <section className="section container-x" aria-labelledby="why-h">
       <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-2">
-        <Reveal><ImageSlot image={content.whyImage?.src ? content.whyImage : { src: '', alt: 'Lifestyle image — to be added' }} ratio="aspect-[16/9] lg:aspect-[4/5]" label="Lifestyle image — add in admin" /></Reveal>
+        <Reveal><ImageSlot image={content.whyImage?.src ? content.whyImage : { src: '', alt: 'Lifestyle image — to be added' }} ratio="aspect-[16/9] lg:aspect-[4/5]" label="Lifestyle image coming soon" /></Reveal>
         <div>
           <SectionHeading eyebrow="Why Nutrivixa" title={<span id="why-h">{content.whyTitle || 'Why Nutrivixa'}</span>} />
           <ul className="space-y-3 sm:space-y-4">

@@ -6,7 +6,7 @@ import { cx } from '@/utils/format'
 
 /**
  * Promotional hero slider. Banner images and alt text are managed in
- * Admin > Banners. Auto-advances every 6s, pauses on hover/focus, and
+ * the store catalogue. Auto-advances every 6s, pauses on hover/focus, and
  * never auto-plays for visitors who prefer reduced motion.
  */
 export function HeroSlider({ banners, loading }) {
@@ -54,7 +54,7 @@ export function HeroSlider({ banners, loading }) {
               aria-hidden={i !== index}
               className="relative w-full shrink-0"
             >
-              <ImageSlot image={b.image} ratio="banner" rounded="rounded-none" priority={i === 0} label="Banner image — add in admin" />
+              <ImageSlot image={b.image} ratio="banner" rounded="rounded-none" priority={i === 0} label="Banner image coming soon" />
               <div className="px-5 pb-5 pt-4 sm:absolute sm:inset-0 sm:flex sm:items-center sm:p-8 lg:p-16">
                 <div className="sm:max-w-md sm:border sm:border-plum-800/10 sm:bg-white sm:rounded-3xl sm:p-6 sm:shadow-[var(--shadow-glass)] lg:max-w-lg lg:p-8">
                   {b.eyebrow && <p className="eyebrow">{b.eyebrow}</p>}

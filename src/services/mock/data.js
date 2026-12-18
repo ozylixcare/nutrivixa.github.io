@@ -300,7 +300,7 @@ export const paymentMethods = [
   { id: 'cod', name: 'Cash on delivery', note: 'Mock only.' },
 ]
 
-/** Default site settings. Admin > Site settings overrides these. */
+/** Default storefront settings. */
 export const settings = {
   siteName: 'Nutrivixa',
   whatsappNumber: '',
@@ -320,7 +320,7 @@ export const settings = {
   ],
 }
 
-/** Editable page content blocks (Admin > Page content). */
+/** Sample page content blocks. */
 export const pageContent = {
   home: {
     showConcerns: true,

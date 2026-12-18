@@ -12,7 +12,7 @@ const SettingsContext = createContext({ settings: defaults, reload: () => {} })
 export function SettingsProvider({ children }) {
   const { data, reload } = useAsync(() => contentService.settings(), [])
   const settings = { ...defaults, ...(data || {}) }
-  // The env variable is the fallback when no number is saved in admin.
+  // The env variable is the fallback when no number is configured.
   if (!settings.whatsappNumber && env.whatsappNumber) settings.whatsappNumber = env.whatsappNumber
   return <SettingsContext.Provider value={{ settings, reload }}>{children}</SettingsContext.Provider>
 }

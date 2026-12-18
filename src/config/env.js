@@ -16,7 +16,7 @@ export const env = {
   useMockApi: String(raw.VITE_USE_MOCK_API ?? 'true') !== 'false',
   /** Phase 2 backend base URL. */
   apiBaseUrl: trimSlash(raw.VITE_API_BASE_URL),
-  /** Default WhatsApp number (digits only). Admin settings override it. */
+  /** Default WhatsApp number (digits only). Site settings override it. */
   whatsappNumber: (raw.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
 }
 

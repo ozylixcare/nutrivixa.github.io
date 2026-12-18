@@ -1,6 +1,6 @@
 /**
  * Smoke test: opens every page at phone, tablet and desktop sizes and runs
- * the main shopping, account and admin flows against the mock API.
+ * the main shopping and account flows against the mock API.
  *
  *   npm run build && npx vite preview --port 4173 &
  *   CHROME_PATH=/path/to/chrome npm run test:e2e
@@ -23,7 +23,7 @@ const VIEWPORTS = {
 const PAGES = [
   '/', '/shop', '/shop?concern=pcos-wellness', '/shop?q=zzzz', '/product/ovabloom-inositol-blend',
   '/cart', '/wishlist', '/checkout', '/login', '/register', '/forgot-password', '/about', '/blog', '/blog/what-is-pcos',
-  '/contact', '/faq', '/shipping-returns', '/privacy-policy', '/terms', '/disclaimer', '/this-does-not-exist', '/admin/login',
+  '/contact', '/faq', '/shipping-returns', '/privacy-policy', '/terms', '/disclaimer', '/this-does-not-exist',
 ]
 
 const results = []
@@ -59,7 +59,7 @@ for (const [name, vp] of Object.entries(VIEWPORTS)) {
     if (overflow > 1) fail(where, `horizontal overflow ${overflow}px`)
     const title = await page.title()
     if (!title || title === 'Nutrivixa') fail(where, `weak title "${title}"`)
-    if (name !== 'desktop' && !path.startsWith('/admin')) {
+    if (name !== 'desktop') {
       const chat = await rect(page, 'button[aria-controls="chat-panel"]')
       const nav = await rect(page, 'nav[aria-label="Mobile"] > div')
       if (overlaps(chat, nav)) fail(where, 'chat button overlaps bottom bar')
@@ -209,56 +209,21 @@ async function step(where, fn) {
   await ctx.close()
 }
 
-/* ---------- 3. Admin flow (desktop) ---------- */
+/* ---------- 3. Old back-office bookmarks ---------- */
 {
   const { ctx, page } = await newPage(VIEWPORTS.desktop)
-  await step('admin: login', async () => {
-    await page.goto(BASE + '/admin')
-    await page.waitForURL('**/admin/login')
-    await page.getByLabel('Admin ID').fill('admin')
-    await page.getByLabel('Password').fill('x')
-    await page.getByRole('button', { name: 'Log in' }).click()
-    await page.getByRole('heading', { name: 'Dashboard' }).waitFor()
+  const destination = 'https://nutrivixa-backend.onrender.com/admin/'
+  // Verify the destination without contacting a live service.
+  await ctx.route('**/*', (route) => {
+    if (new URL(route.request().url()).origin === new URL(BASE).origin) return route.continue()
+    if (route.request().url() === destination) return route.fulfill({ contentType: 'text/html', body: '<title>Redirect target</title>' })
+    return route.abort()
   })
-  await step('admin: add category + product with no code changes', async () => {
-    await page.goto(BASE + '/admin/categories')
-    await page.getByRole('button', { name: 'Add category' }).click()
-    await page.getByRole('dialog').getByLabel('Name').fill('Test Category')
-    await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click()
-    await page.getByRole('cell', { name: 'Test Category', exact: true }).waitFor()
-    await page.goto(BASE + '/admin/products')
-    await page.getByRole('button', { name: 'Add product' }).click()
-    const d = page.getByRole('dialog')
-    await d.getByLabel('Product name').fill('Admin Test Product')
-    await d.getByLabel('Category').selectOption({ label: 'Test Category' })
-    await d.getByLabel('Status').selectOption('active')
-    await d.getByLabel('Selling price (₹)').fill('555')
-    await d.getByLabel('Stock').fill('9')
-    await d.getByRole('button', { name: 'Save' }).click()
-    await page.getByRole('cell', { name: 'Admin Test Product', exact: true }).waitFor()
-    await page.goto(BASE + '/product/admin-test-product')
-    await page.getByRole('heading', { name: 'Admin Test Product' }).waitFor()
-  })
-  await step('admin: settings WhatsApp number reaches chat', async () => {
-    await page.goto(BASE + '/admin/settings')
-    await page.getByLabel('WhatsApp number').fill('919999999999')
-    await page.getByRole('button', { name: 'Save settings' }).click()
-    await page.getByText('Settings saved').waitFor()
-    // wa.me is answered locally so the test does not depend on the network
-    await ctx.route('https://wa.me/**', (r) => r.fulfill({ status: 200, body: 'ok' }))
-    await page.goto(BASE + '/')
-    await page.getByRole('button', { name: 'Chat with us' }).click()
-    const [popup] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: 'Where is my order?' }).click()])
-    if (!popup.url().includes('919999999999')) throw new Error('WhatsApp link missing number: ' + popup.url())
-    await popup.close()
-  })
-  for (const p of ['orders', 'returns', 'customers', 'reviews', 'inventory', 'variants', 'price-tiers', 'coupons', 'blog', 'banners', 'images', 'faq', 'pages', 'concerns']) {
-    await step(`admin: /admin/${p} renders`, async () => {
-      page.errors = []
-      await page.goto(BASE + '/admin/' + p)
-      await page.locator('h1').first().waitFor()
-      if (page.errors.length) throw new Error(page.errors[0])
-      if (SHOTS && ['orders', 'products', 'inventory'].includes(p)) await page.screenshot({ path: `screenshots/admin_${p}.png` })
+  for (const path of ['/admin', '/admin/login', '/admin/orders?next=ignored#ignored', '/admin.html']) {
+    await step('legacy bookmark ' + path, async () => {
+      await page.goto(BASE + path, { waitUntil: 'commit' })
+      await page.waitForURL(destination, { timeout: 5000 })
+      if (page.url() !== destination) throw new Error('Unexpected redirect target')
     })
   }
   await ctx.close()

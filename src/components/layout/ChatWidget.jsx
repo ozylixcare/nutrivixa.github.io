@@ -7,7 +7,7 @@ import { cx } from '@/utils/format'
 /**
  * Floating live-chat button on every page. The visitor picks a quick
  * question or types a message, then continues on WhatsApp with the text
- * pre-filled. The number is an editable setting (Admin > Site settings).
+ * pre-filled. The number comes from site settings.
  * Positioned with .float-bottom so it clears the bottom bar and the
  * sticky add-to-cart bar on mobile.
  */
@@ -49,7 +49,7 @@ export function ChatWidget() {
             </div>
             {!number && (
               <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 ring-1 ring-amber-200">
-                WhatsApp number not set yet. Add it in Admin &gt; Site settings.
+                WhatsApp number not set yet. Please use the contact page.
               </p>
             )}
             <form onSubmit={(e) => { e.preventDefault(); send(text) }} className="flex gap-2">

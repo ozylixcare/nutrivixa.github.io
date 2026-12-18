@@ -10,7 +10,7 @@ const RATIOS = { square: 'aspect-square', portrait: 'aspect-[4/5]', landscape: '
  * Every image on the site goes through this component.
  * - Fixed aspect ratio so the layout never jumps.
  * - Lazy loading (except when `priority`).
- * - `image` = { src, alt } comes from the admin panel; alt text is editable there.
+ * - `image` = { src, alt } comes from the catalogue or page content.
  * - With no src (Phase 1) it renders an elegant branded placeholder.
  */
 export function ImageSlot({ image, ratio = 'square', priority = false, className, label, sizes, rounded = 'rounded-3xl' }) {
