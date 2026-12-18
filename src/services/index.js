@@ -53,20 +53,3 @@ export const orderService = {
   place: (data) => api.post('/orders', data),
   get: (id) => api.get(`/orders/${id}`),
 }
-
-export const adminService = {
-  login: (adminId, password) => api.post('/admin/login', { adminId, password }),
-  logout: () => api.post('/admin/logout'),
-  stats: () => api.get('/admin/stats'),
-  list: (collection) => api.get(`/admin/${collection}`),
-  get: (collection, id) => api.get(`/admin/${collection}/${id}`),
-  create: (collection, data) => api.post(`/admin/${collection}`, data),
-  update: (collection, id, data) => api.patch(`/admin/${collection}/${id}`, data),
-  remove: (collection, id) => api.del(`/admin/${collection}/${id}`),
-  customers: () => api.get('/admin/customers'),
-  settings: () => api.get('/admin/settings'),
-  saveSettings: (s) => api.put('/admin/settings', s),
-  page: (key) => api.get(`/admin/pages/${key}`),
-  savePage: (key, data) => api.put(`/admin/pages/${key}`, data),
-  resetMockData: () => api.post('/admin/reset'),
-}

@@ -2,7 +2,7 @@
  * IN-BROWSER MOCK API (Phase 1 only)
  * ------------------------------------------------------------------
  * Answers the same REST paths the Phase 2 backend will expose, using seed
- * data from ./data.js. Changes (orders, admin edits, reviews) persist in
+ * data from ./data.js. Changes (orders, reviews) persist in
  * localStorage so flows can be tested end to end in one browser.
  *
  * Nothing here is secure: authentication is simulated and no passwords
@@ -13,7 +13,6 @@ import { linePricing, shippingFor, couponDiscount, round2 } from '@/utils/pricin
 
 const DB_KEY = 'nv_mock_db_v2'
 const TOKEN_KEY = 'nv_token'
-const ADMIN_TOKEN_KEY = 'nv_admin_token'
 
 /* ---------------- persistence ---------------- */
 
@@ -33,7 +32,6 @@ function freshDb() {
     paymentMethods: clone(seed.paymentMethods),
     settings: clone(seed.settings),
     pageContent: clone(seed.pageContent),
-    media: [],
     users: [],
     sessions: {},
     addresses: [],
@@ -63,14 +61,8 @@ function save() {
   try {
     localStorage.setItem(DB_KEY, JSON.stringify(db))
   } catch (e) {
-    // Most likely the 5 MB localStorage quota (large uploaded images).
-    throw new ApiError(507, 'Browser storage is full. Remove some uploaded images in Admin > Images.')
+    throw new ApiError(507, 'Browser storage is full. Free up space and try again.')
   }
-}
-/** Reset all mock data to the seed (used by Admin > Site settings). */
-export function resetMockDb() {
-  db = freshDb()
-  save()
 }
 
 /* ---------------- helpers ---------------- */
@@ -107,29 +99,6 @@ function currentUser(required = true) {
   const user = userId && db.users.find((u) => u.id === userId)
   if (!user && required) throw new ApiError(401, 'Please log in to continue')
   return user || null
-}
-function requireAdmin() {
-  if (!localStorage.getItem(ADMIN_TOKEN_KEY)) throw new ApiError(401, 'Admin login required')
-}
-
-/* Launch checklist shown on the admin dashboard. The Phase 2 API should return the same shape. */
-function setupChecklist() {
-  const placeholders = (obj) => (JSON.stringify(obj || {}).match(/\[[^\]"]+\]/g) || []).length
-  const s = db.settings || {}
-  const noImage = db.products.filter((p) => !p.images?.[0]?.src).length
-  const bannersNoImage = db.banners.filter((b) => !b.image?.src).length
-  const homeLeft = placeholders(db.pageContent.home)
-  const aboutLeft = placeholders(db.pageContent.about)
-  const sampleProducts = db.products.filter((p) => p.isSample).length
-  return [
-    { id: 'products', label: sampleProducts ? `Replace the sample product details (${sampleProducts})` : 'Product details added', done: !sampleProducts, to: '/admin/products' },
-    { id: 'productImages', label: noImage ? `Add product photos (${noImage} missing)` : 'Product photos added', done: !noImage, to: '/admin/products' },
-    { id: 'banners', label: bannersNoImage ? `Add banner images (${bannersNoImage} missing)` : 'Banner images added', done: !bannersNoImage, to: '/admin/banners' },
-    { id: 'home', label: homeLeft ? `Fill in homepage placeholders (${homeLeft})` : 'Homepage text complete', done: !homeLeft, to: '/admin/pages' },
-    { id: 'about', label: aboutLeft ? `Fill in About page placeholders (${aboutLeft})` : 'About page complete', done: !aboutLeft, to: '/admin/pages' },
-    { id: 'whatsapp', label: s.whatsappNumber ? 'WhatsApp number set' : 'Add the WhatsApp number', done: !!s.whatsappNumber, to: '/admin/settings' },
-    { id: 'contact', label: s.supportEmail && !placeholders(s.supportEmail) ? 'Support email set' : 'Add the support email and phone', done: !!s.supportEmail && !placeholders(s.supportEmail), to: '/admin/settings' },
-  ]
 }
 
 /* Sample orders so tracking and returns can be tried immediately. */
@@ -231,8 +200,6 @@ function priceOrder({ items, couponCode, deliveryMethodId }) {
 }
 
 /* ---------------- routes ---------------- */
-
-const ADMIN_COLLECTIONS = ['products', 'categories', 'concerns', 'coupons', 'articles', 'banners', 'reviews', 'orders', 'returns', 'faqs', 'media', 'deliveryMethods']
 
 const routes = [
   // Catalogue
@@ -439,91 +406,6 @@ const routes = [
     return order
   }],
   ['GET', '/orders/:id', ({ params }) => load().orders.find((o) => o.id === params.id) || notFound('Order')],
-
-  // Admin (mock: any non-empty ID/password is accepted; Phase 2 checks env vars on the server)
-  ['POST', '/admin/login', ({ body }) => {
-    if (!body.adminId || !body.password) throw new ApiError(401, 'Enter your admin ID and password')
-    localStorage.setItem(ADMIN_TOKEN_KEY, uid('at'))
-    return { ok: true, admin: { id: body.adminId } }
-  }],
-  ['POST', '/admin/logout', () => {
-    localStorage.removeItem(ADMIN_TOKEN_KEY)
-    return { ok: true }
-  }],
-  ['GET', '/admin/stats', () => {
-    requireAdmin()
-    load()
-    const revenue = db.orders.reduce((s, o) => s + (o.totals?.total || 0), 0)
-    const lowStock = db.products.flatMap((p) => p.variants.filter((v) => Number(v.stock) <= 5).map((v) => ({ product: p.name, variant: v.label, stock: v.stock, id: p.id })))
-    return {
-      revenue,
-      orders: db.orders.length,
-      customers: db.users.length,
-      products: db.products.length,
-      pendingReviews: db.reviews.filter((r) => r.status === 'pending').length,
-      openReturns: db.returns.filter((r) => !['refunded', 'rejected', 'closed'].includes(r.status)).length,
-      lowStock,
-      recentOrders: [...db.orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6),
-      setup: setupChecklist(),
-    }
-  }],
-  ['GET', '/admin/customers', () => {
-    requireAdmin()
-    return load().users.map((u) => ({ ...u, orders: db.orders.filter((o) => o.userId === u.id).length }))
-  }],
-  ['GET', '/admin/settings', () => (requireAdmin(), load().settings)],
-  ['PUT', '/admin/settings', ({ body }) => {
-    requireAdmin()
-    load().settings = { ...db.settings, ...body }
-    save()
-    return db.settings
-  }],
-  ['GET', '/admin/pages/:key', ({ params }) => (requireAdmin(), load().pageContent[params.key] || {})],
-  ['PUT', '/admin/pages/:key', ({ params, body }) => {
-    requireAdmin()
-    load().pageContent[params.key] = body
-    save()
-    return body
-  }],
-  ['POST', '/admin/reset', () => {
-    requireAdmin()
-    resetMockDb()
-    return { ok: true }
-  }],
-  ['GET', '/admin/:collection', ({ params }) => {
-    requireAdmin()
-    if (!ADMIN_COLLECTIONS.includes(params.collection)) notFound('Collection')
-    return load()[params.collection]
-  }],
-  ['GET', '/admin/:collection/:id', ({ params }) => {
-    requireAdmin()
-    return (load()[params.collection] || []).find((x) => x.id === params.id) || notFound()
-  }],
-  ['POST', '/admin/:collection', ({ params, body }) => {
-    requireAdmin()
-    if (!ADMIN_COLLECTIONS.includes(params.collection)) notFound('Collection')
-    const item = { ...body, id: body.id || uid(params.collection.slice(0, 3)), createdAt: body.createdAt || now() }
-    load()[params.collection].push(item)
-    save()
-    return item
-  }],
-  ['PATCH', '/admin/:collection/:id', ({ params, body }) => {
-    requireAdmin()
-    const list = load()[params.collection] || notFound('Collection')
-    const item = list.find((x) => x.id === params.id) || notFound()
-    // Status changes on orders/returns are appended to their timeline.
-    if (body.status && body.status !== item.status && Array.isArray(item.timeline)) item.timeline.push({ status: body.status, at: now() })
-    Object.assign(item, body)
-    save()
-    return item
-  }],
-  ['DELETE', '/admin/:collection/:id', ({ params }) => {
-    requireAdmin()
-    const list = load()[params.collection] || notFound('Collection')
-    load()[params.collection] = list.filter((x) => x.id !== params.id)
-    save()
-    return { ok: true }
-  }],
 ]
 
 /* Compile "/products/:slug" into a regex once. */

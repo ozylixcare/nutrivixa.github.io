@@ -67,7 +67,7 @@ export default function Article() {
             <Button size="sm" variant="secondary" onClick={share}><Share2 className="size-4" /> Share</Button>
           </div>
         </header>
-        <ImageSlot image={a.image} ratio="wide" className="mt-8" priority label="Article image — add in admin" />
+        <ImageSlot image={a.image} ratio="wide" className="mt-8" priority label="Article image coming soon" />
         <div className="mt-8"><Body blocks={a.body} /></div>
         <HealthDisclaimer className="mt-10" />
       </article>

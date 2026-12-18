@@ -4,7 +4,7 @@ import { cx } from '@/utils/format'
 
 /**
  * Product image gallery: swipeable main image (scroll-snap) on mobile,
- * thumbnails below. Images and alt text come from Admin > Products.
+ * thumbnails below. Images and alt text come from the product catalogue.
  */
 export function Gallery({ images = [], name }) {
   const list = images.length ? images : [{ src: '', alt: `${name} — image to be added` }]
@@ -31,7 +31,7 @@ export function Gallery({ images = [], name }) {
           }}>
           {list.map((img, i) => (
             <div key={i} className="w-full shrink-0 snap-center">
-              <ImageSlot image={img} ratio="square" rounded="rounded-[1.6rem]" priority={i === 0} label={i === 0 ? 'Product image — add in admin' : false} />
+              <ImageSlot image={img} ratio="square" rounded="rounded-[1.6rem]" priority={i === 0} label={i === 0 ? 'Product image coming soon' : false} />
             </div>
           ))}
         </div>

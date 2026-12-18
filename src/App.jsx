@@ -39,13 +39,6 @@ const Returns = pick(acct, 'Returns')
 const ReturnRequest = pick(acct, 'ReturnRequest')
 const AccountWishlist = pick(acct, 'AccountWishlist')
 const DeleteAccount = pick(acct, 'DeleteAccount')
-// Admin is a separate chunk that public visitors never download.
-const AdminLayout = lazy(() => import('@/pages/admin/AdminLayout'))
-const AdminLogin = lazy(() => import('@/pages/admin/AdminLogin'))
-const adm = () => import('@/pages/admin/AdminPages')
-const A = Object.fromEntries(
-  ['Dashboard', 'AdminProducts', 'AdminCategories', 'AdminConcerns', 'AdminVariants', 'AdminPriceTiers', 'AdminInventory', 'AdminOrders', 'AdminReturns', 'AdminCustomers', 'AdminReviews', 'AdminCoupons', 'AdminBlog', 'AdminBanners', 'AdminImages', 'AdminFaq', 'AdminPages', 'AdminSettings'].map((n) => [n, pick(adm, n)]),
-)
 
 export default function App() {
   return (
@@ -88,27 +81,6 @@ export default function App() {
                       <Route path="terms" element={<LegalPage docKey="terms" />} />
                       <Route path="disclaimer" element={<LegalPage docKey="disclaimer" />} />
                       <Route path="*" element={<NotFound />} />
-                    </Route>
-                    <Route path="admin/login" element={<AdminLogin />} />
-                    <Route path="admin" element={<AdminLayout />}>
-                      <Route index element={<A.Dashboard />} />
-                      <Route path="products" element={<A.AdminProducts />} />
-                      <Route path="categories" element={<A.AdminCategories />} />
-                      <Route path="concerns" element={<A.AdminConcerns />} />
-                      <Route path="variants" element={<A.AdminVariants />} />
-                      <Route path="price-tiers" element={<A.AdminPriceTiers />} />
-                      <Route path="inventory" element={<A.AdminInventory />} />
-                      <Route path="orders" element={<A.AdminOrders />} />
-                      <Route path="returns" element={<A.AdminReturns />} />
-                      <Route path="customers" element={<A.AdminCustomers />} />
-                      <Route path="reviews" element={<A.AdminReviews />} />
-                      <Route path="coupons" element={<A.AdminCoupons />} />
-                      <Route path="blog" element={<A.AdminBlog />} />
-                      <Route path="banners" element={<A.AdminBanners />} />
-                      <Route path="images" element={<A.AdminImages />} />
-                      <Route path="faq" element={<A.AdminFaq />} />
-                      <Route path="pages" element={<A.AdminPages />} />
-                      <Route path="settings" element={<A.AdminSettings />} />
                     </Route>
                   </Routes>
                 </Suspense>

@@ -24,7 +24,7 @@ export default function About() {
       </PageHeader>
 
       <section className="container-x grid items-center gap-10 lg:grid-cols-2">
-        <ImageSlot image={{ src: '', alt: 'Founder or team photo — to be added' }} ratio="landscape" label="Team photo — add in admin" />
+        <ImageSlot image={{ src: '', alt: 'Founder or team photo — to be added' }} ratio="landscape" label="Team photo coming soon" />
         <div className="flat rounded-3xl p-6 sm:p-8">
           <h2 className="text-3xl">Brand story</h2>
           <p className="mt-4 text-ink-soft"><Text>{a.story}</Text></p>
@@ -93,7 +93,7 @@ export default function About() {
             <iframe title="Map showing Nutrivixa's location" src={settings.mapEmbedUrl} className="aspect-[16/9] w-full rounded-2xl border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           ) : (
             <div className="neo-in grid aspect-[16/9] place-items-center rounded-2xl p-6 text-center text-sm text-ink-soft">
-              <div><MapPin className="mx-auto size-10 text-plum-300" aria-hidden /><p className="mt-2">Map will appear here once the address is added.<br />Add a Google Maps embed URL in Admin &gt; Site settings.</p></div>
+              <div><MapPin className="mx-auto size-10 text-plum-300" aria-hidden /><p className="mt-2">Map will appear here once the address is added.</p></div>
             </div>
           )}
         </div>

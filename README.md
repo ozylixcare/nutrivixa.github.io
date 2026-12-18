@@ -37,8 +37,6 @@ Everything runs in the browser on mock data saved in `localStorage`.
 | --- | --- |
 | Customer account | Register with any email. Login then works with that email. **Passwords are not stored or checked in Phase 1.** Two sample orders are added to every new account so tracking and returns can be tried at once. |
 | Coupons | `WELCOME10` (10% off), `NV100` (₹100 off above ₹999). Both are sample codes. |
-| Admin panel | Go to `/admin`. In Phase 1 **any** admin ID and password open it. |
-| Reset | Admin > Site settings > *Reset all demo data*. |
 
 ---
 
@@ -52,7 +50,7 @@ All variables are public (they are bundled into the JavaScript). **Never put sec
 | `VITE_SITE_URL` | `http://localhost:5173` | Public **origin** only (no path, no trailing slash), e.g. `https://ozylixcare.github.io`. The base path is added automatically. Used for canonical links, Open Graph tags, `sitemap.xml` and `robots.txt`. |
 | `VITE_USE_MOCK_API` | `true` | `true` uses the in-browser mock API. `false` sends requests to `VITE_API_BASE_URL`. |
 | `VITE_API_BASE_URL` | — | Base URL of the Phase 2 API, e.g. `https://api.nutrivixa.com/v1`. |
-| `VITE_WHATSAPP_NUMBER` | — | Fallback WhatsApp number (digits with country code). The number saved in Admin > Site settings takes priority. |
+| `VITE_WHATSAPP_NUMBER` | — | Fallback WhatsApp number (digits with country code). A configured site setting takes priority. |
 
 ---
 
@@ -80,7 +78,7 @@ All variables are public (they are bundled into the JavaScript). **Never put sec
 `scripts/postbuild.mjs` runs after `vite build` and:
 
 - writes `dist/<route>/index.html` for every page, product and article, each with its own title, description, canonical URL and Open Graph tags (so links shared on WhatsApp or social media show the right preview, and refresh returns HTTP 200);
-- writes `dist/404.html` as the app shell, so any other URL (account pages, new products added in admin) still opens the app;
+- writes `dist/404.html` as the app shell, so any other URL (account pages, new product links) still opens the app;
 - writes `sitemap.xml` and `robots.txt`.
 
 ---
@@ -93,7 +91,7 @@ src/
   styles/        theme.css (THE theme file: palette, fonts, shadows), index.css
   services/
     client.js    the one place that talks to a backend (mock or real)
-    index.js     domain services used by pages (catalog, content, auth, account, orders, admin)
+    index.js     domain services used by pages (catalog, content, auth, account, orders)
     mock/        data.js (sample data) and server.js (in-browser mock API)
   context/       cart, wishlist, auth, settings, toasts
   components/
@@ -102,8 +100,7 @@ src/
     home/        home page sections and hero slider
     product/     product card, gallery, reviews
     account/     address form, order timeline
-    admin/       schema-driven form fields, resource manager, collection schemas
-  pages/         one file per page (account/, admin/, auth/, legal/ sub-folders)
+  pages/         one file per page (account/, auth/, legal/ sub-folders)
 scripts/
   postbuild.mjs  per-route HTML, 404.html, sitemap, robots
   smoke-test.mjs browser test of every page and the main flows
@@ -114,15 +111,16 @@ scripts/
 1. Build the backend so it answers the paths listed in `src/services/index.js` (the same ones `src/services/mock/server.js` implements, with the same JSON shapes).
 2. Set `VITE_USE_MOCK_API=false` and `VITE_API_BASE_URL`.
 3. The client sends `credentials: 'include'`, so the API should use an httpOnly session cookie and allow the site's origin in CORS. Prices, stock, coupons and shipping must be recalculated on the server (the mock already does this in `POST /orders`).
-4. Admin login: the API compares the admin ID and password with environment variables set in Render (store a password hash, not the password). Nothing about admin credentials lives in this repository.
 
-### Adding products, categories and variants
+### Store management
 
-Everything is managed in the admin panel with no code changes. Forms are generated from `src/components/admin/schemas.jsx`; adding a field there adds it to the form.
+The private Nutrivixa backend serves the only admin panel at `/admin/`.
+Old storefront bookmarks redirect to that panel. GitHub Pages publishes customer pages only.
+The storefront uses sample data until its API integration is configured. Changes in the backend do not update the sample catalogue.
 
 ### Images
 
-No images are bundled except the logo. Every image slot (`ImageSlot` component) has a fixed aspect ratio, lazy loading and an alt text that is edited in the admin panel. Until an image is uploaded it shows a branded placeholder. In Phase 1, uploads are resized in the browser and saved in `localStorage` (about 5 MB in total); Phase 2 moves them to cloud storage.
+Image slots use a fixed aspect ratio, lazy loading and alt text. Missing images show a branded placeholder.
 
 | Slot | Suggested size |
 | --- | --- |
@@ -144,7 +142,7 @@ No images are bundled except the logo. Every image slot (`ImageSlot` component) 
 
 - Visible focus ring, skip link, keyboard-operable menus, tabs, dialogs and carousel; labelled form fields with inline errors.
 - Animations are light and turn off with the system *reduce motion* setting (the hero slider stops auto-playing).
-- Pages are code-split; the admin panel is a separate bundle public visitors never download. Fonts are self-hosted.
+- Storefront pages use code splitting. Fonts are self-hosted.
 
 ## Testing
 
@@ -154,4 +152,4 @@ npx vite preview --port 4173 &
 CHROME_PATH=/path/to/chrome npm run test:e2e
 ```
 
-The smoke test opens every page at phone (390 px), tablet (820 px) and desktop (1440 px) sizes, checks for console errors, horizontal overflow, a page heading, a page title, and that the chat button never covers the bottom bar or the sticky add-to-cart bar. It then runs registration, search, filters, tier pricing, cart, coupons, save for later, wishlist, checkout, order tracking, return request with photo, addresses, account deletion, and admin flows (adding a category and product, changing the WhatsApp number).
+The smoke test opens every page at phone (390 px), tablet (820 px) and desktop (1440 px) sizes, checks for console errors, horizontal overflow, a page heading, a page title, and that the chat button never covers the bottom bar or the sticky add-to-cart bar. It then runs registration, search, filters, tier pricing, cart, coupons, save for later, wishlist, checkout, order tracking, return request with photo, addresses, account deletion, and redirects for former back-office links.

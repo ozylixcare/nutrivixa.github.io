@@ -1,7 +1,6 @@
 /**
  * Brand constants. Every value in square brackets is a placeholder that the
- * Nutrivixa team must confirm. Most of these are editable at runtime in
- * Admin > Site settings; these are only the defaults.
+ * Nutrivixa team must confirm. These are defaults for the storefront.
  */
 export const BRAND = {
   name: 'Nutrivixa',
