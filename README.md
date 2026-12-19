@@ -114,7 +114,10 @@ scripts/
 
 ### Store management
 
-The only staff interface is in `public/admin/` and opens at https://ozylixcare.github.io/nutrivixa.github.io/admin/. Old storefront bookmarks redirect there. It calls https://nutrivixa-backend.onrender.com directly, independent of customer mock mode. Configure the backend ADMIN_ORIGIN for the exact hosting origin. All sites on the same origin share browser trust. Use a dedicated Nutrivixa origin for production.
+The single admin entry at `/admin/` is an offline demo built from `admin/`. Run `npm run build` for Pages or `node scripts/admin-demo.mjs` for a portable HTML file. Use fictional data only. No credentials are needed. Settings → Reset demo replaces only the local sample data.
+
+Each browser keeps separate records under `nutrivixa.admin.sandbox.v1`. Orders, products and customer edits update local reports. Inventory is managed manually. Editing content does not publish to the store. Payments, staff access, integrations, visitor tracking, AI and messaging are simulations or disconnected views. The demo is public and must never be connected to production data. For the later authenticated phase, the previous API client is available in Git history at `0b24bf1:public/admin/`. Keep server-side authorization and OTP separate from demo state.
+
 The storefront uses sample data until its API integration is configured. Changes in the backend do not update the sample catalogue.
 
 ### Images

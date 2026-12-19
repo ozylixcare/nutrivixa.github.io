@@ -14,6 +14,6 @@ export default defineConfig(({ mode }) => {
     base,
     plugins: [react(), tailwindcss()],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-    build: { target: 'es2020' },
+    build: { target: 'es2020', rollupOptions: { input: ['index.html', 'admin/index.html'] } },
   }
 })
